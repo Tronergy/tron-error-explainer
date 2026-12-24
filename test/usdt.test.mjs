@@ -14,8 +14,8 @@ async function withNode(answer, work) {
     let body = ''
     request.on('data', (chunk) => (body += chunk)).on('end', () => {
       seen.push({ path: request.url, headers: request.headers, body: JSON.parse(body) })
-      const { status = 200, text } = answer(JSON.parse(body), seen.length - 1)
-      response.writeHead(status).end(text)
+      const { status = 200, text, headers } = answer(JSON.parse(body), seen.length - 1)
+      response.writeHead(status, headers).end(text)
     })
   })
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
@@ -69,4 +69,16 @@ test('wrong arguments are refused before any call', async () => {
   for (const wrong of [{ from: 'TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFr' }, { to: '0x00' }, { spender: '' }, { amount: '1.5' }, { amount: -1 }, { amount: 2 ** 60 }, { amount: '' }, { amount: 1n << 256n }]) {
     await assert.rejects(explainUsdtRevert({ ...good, ...wrong }), TypeError)
   }
+})
+
+test('does not follow a redirect, so the headers stay with the node', async () => {
+  const transfer = { from: FROM, to: FROM, amount: 1, headers: { 'TRON-PRO-API-KEY': 'test' } }
+  await withNode(() => ({ text: '{}' }), async (other, seenByOther) => {
+    for (const status of [302, 307]) {
+      await withNode(() => ({ status, text: '', headers: { location: other } }), (node) =>
+        assert.rejects(explainUsdtRevert({ node, ...transfer }), new RegExp(`HTTP ${status}`)),
+      )
+    }
+    assert.equal(seenByOther.length, 0)
+  })
 })

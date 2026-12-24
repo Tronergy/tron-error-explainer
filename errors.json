@@ -357,9 +357,9 @@
       ],
       "distinctive": true,
       "meaning": "The transaction names a reference block that this node does not have. The node refused it.",
-      "cause": "Often built on one network and sent to another, for example Nile and mainnet. Other causes: ref_block_bytes or ref_block_hash cut wrongly by hand, a transaction that is days old, or a node that is behind. If you sent the same bytes elsewhere, look up the txID before you build a new one.",
+      "cause": "Often built on one network and sent to another, for example Nile and mainnet. Other causes: ref_block_bytes or ref_block_hash cut wrongly by hand, a transaction that is days old, or a node that is behind. The node checks this before it checks for a duplicate, so a transaction that another node already took can get this answer too. Look up the txID first. If it is still unknown after the expiration time, build a new transaction from a fresh block.",
       "mayHaveLanded": "no",
-      "nextStep": "rebuild",
+      "nextStep": "check_status_first",
       "source": "https://github.com/tronprotocol/java-tron/blob/d0c6f76fc811345e82d0567b61f4528156345ab5/framework/src/main/java/org/tron/core/db/Manager.java#L802-L827"
     },
     {

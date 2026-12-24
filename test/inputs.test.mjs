@@ -5,7 +5,7 @@ import { decodeRevert, explainTronError } from 'tron-error-explainer'
 import { selectorOf } from '../dist/esm/keccak.js'
 
 const LANDED = ['no', 'possible', 'yes']
-const STEPS = ['resend_same_bytes', 'check_status_first', 'rebuild', 'fix_request', 'wait_and_retry', 'none']
+const STEPS = ['resend_same_bytes', 'check_status_first', 'fix_request', 'wait_and_retry', 'none']
 const KINDS = ['error_string', 'panic', 'custom', 'empty', 'unknown']
 
 function assertValid(result) {
@@ -119,4 +119,10 @@ test('property: every Error(string) comes back whole', () => {
     const data = `08c379a0${word(32)}${word(bytes.length)}${bytes.toString('hex')}${'00'.repeat((32 - (bytes.length % 32)) % 32)}`
     assert.equal(decodeRevert(data).reason, reason)
   }))
+})
+
+test('long runs of spaces do not take quadratic time', () => {
+  const start = performance.now()
+  explainTronError(`a${' '.repeat(200_000)}b`)
+  assert.ok(performance.now() - start < 2000)
 })

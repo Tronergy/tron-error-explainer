@@ -12,8 +12,8 @@ class Explanation:
     another node may have accepted the same bytes.
 
     ``next_step`` is one of ``resend_same_bytes`` (send the same signed transaction again, the txID stays the same),
-    ``check_status_first`` (look up the txID before anything else), ``rebuild`` (build and sign a new transaction),
-    ``fix_request`` (the request, the account or the contract must change first), ``wait_and_retry`` and ``none``.
+    ``check_status_first`` (look up the txID before anything else), ``fix_request`` (the request, the account or the
+    contract must change first), ``wait_and_retry`` and ``none``.
     """
 
     code: str

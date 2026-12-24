@@ -18,6 +18,13 @@ _ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 _TIMEOUT_SECONDS = 15
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Another host would get the headers, which can hold an API key."""
+
+    def redirect_request(self, *args: Any) -> None:
+        return None
+
+
 @dataclass(frozen=True)
 class UsdtRevert:
     """``cause`` is ``balance_too_low``, ``sender_blacklisted``, ``token_paused``, ``allowance_too_low`` or
@@ -77,6 +84,8 @@ def explain_usdt_revert(
     if not url.startswith(("https://", "http://")):
         raise ValueError("node must be an http or https URL")
 
+    opener = urllib.request.build_opener(_NoRedirect)
+
     def call(selector: str, parameter: str, caller: str) -> str:
         body = {
             "owner_address": "41" + caller[24:],
@@ -90,7 +99,7 @@ def explain_usdt_revert(
             {"user-agent": "tron-error-explainer", **(headers or {}), "content-type": "application/json"},
         )
         try:
-            with urllib.request.urlopen(request, timeout=_TIMEOUT_SECONDS) as response:
+            with opener.open(request, timeout=_TIMEOUT_SECONDS) as response:
                 status, text = response.status, response.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as error:
             with error:

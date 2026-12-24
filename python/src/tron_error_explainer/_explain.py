@@ -293,6 +293,8 @@ class _Explainer:
         if any(_get(item, key) is not None for key in ("approved_list", "permission", "current_weight")):
             row = _base_row("sign_weight", code)
             return _finish(row, "simulation", message) if row else _unknown(message)
+        if not self._is_call(item, code, message):
+            return self._broadcast(result) or _unknown()
         data = _first(constant)
         failure = _find_text(_VM_ROWS, message) if message else None
         if failure:
@@ -310,6 +312,19 @@ class _Explainer:
             row = _base_row("vm", contract_ret)
             return self._vm(row, data, "simulation") if row else _unknown(contract_ret)
         return _unknown() if _get(ret, "ret") == "FAILED" else _finish(_ROWS["simulation.SUCCESS"], "simulation")
+
+    @staticmethod
+    def _is_call(item: Any, code: Any, message: str | None) -> bool:
+        """A reply to a broadcast can sit in ``result`` too. Only a sure sign of a read-only call may give ``no``."""
+        transaction = _get(item, "transaction")
+        if _get(_get(item, "result"), "txid") is not None or _get(transaction, "signature") is not None:
+            return False
+        return (
+            isinstance(transaction, Mapping)
+            or any(_get(item, key) is not None for key in ("constant_result", "energy_used", "energy_required"))
+            or code in ("CONTRACT_VALIDATE_ERROR", "CONTRACT_EXE_ERROR")
+            or (message or "").startswith("class ")
+        )
 
     def _coded(self, code: str, message: str | None, context: str) -> Explanation:
         base = (_base_row("simulation", code) if context == "simulation" else None) or _base_row("broadcast", code)

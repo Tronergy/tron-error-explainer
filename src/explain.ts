@@ -1,4 +1,4 @@
-import { decodeRevert, hexToBytes, normalizeHex } from './revert.js'
+import { decodeRevert, hexToBytes, normalizeHex, trim } from './revert.js'
 import { table } from './table.generated.js'
 import type { AbiItem, DecodedRevert, Explanation, ExplainOptions, Row } from './types.js'
 
@@ -31,7 +31,6 @@ function get(item: unknown, key: string): unknown {
 }
 
 const first = (value: unknown): unknown => (Array.isArray(value) ? value[0] : undefined)
-const trim = (text: string): string => text.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '')
 
 function readableText(hex: string): string | undefined {
   if (hex === '') return undefined
@@ -235,6 +234,7 @@ class Explainer {
       const row = baseRow('sign_weight', code)
       return row ? finish(row, 'simulation', message) : unknown(message)
     }
+    if (!this.isCall(item, code, message)) return this.broadcast(result) ?? unknown()
     const data = first(constant)
     const failure = message ? findText(vmRows, message) : undefined
     if (failure) return this.vm(failure, data, 'simulation', message)
@@ -253,6 +253,20 @@ class Explainer {
     return get(ret, 'ret') === 'FAILED' ? unknown() : finish(rowsById.get('simulation.SUCCESS') as Row, 'simulation')
   }
 
+  /** A reply to a broadcast can sit in a field `result` too. Only a sure sign of a read-only call may give 'no'. */
+  private isCall(item: Item, code: unknown, message: string | undefined): boolean {
+    const result = get(item, 'result')
+    const transaction = get(item, 'transaction')
+    if (get(result, 'txid') !== undefined || get(transaction, 'signature') !== undefined) return false
+    return (
+      isItem(transaction) ||
+      ['constant_result', 'energy_used', 'energy_required'].some((key) => get(item, key) !== undefined) ||
+      code === 'CONTRACT_VALIDATE_ERROR' ||
+      code === 'CONTRACT_EXE_ERROR' ||
+      (message?.startsWith('class ') ?? false)
+    )
+  }
+
   private coded(code: string, message: string | undefined, context: Context): Explanation {
     const base = (context === 'simulation' ? baseRow('simulation', code) : undefined) ?? baseRow('broadcast', code)
     if (!base) return unknown(message ? `${code}: ${message}` : code)
@@ -261,7 +275,7 @@ class Explainer {
   }
 
   /** wallet/broadcasttransaction */
-  private broadcast(item: Item): Explanation | undefined {
+  private broadcast(item: unknown): Explanation | undefined {
     const code = get(item, 'code')
     const result = get(item, 'result')
     const message = readMessage(get(item, 'message'))

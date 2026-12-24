@@ -5,8 +5,6 @@ export type NextStep =
   | 'resend_same_bytes'
   /** Look up the txID with wallet/gettransactioninfobyid before you do anything else. */
   | 'check_status_first'
-  /** Build, sign and send a new transaction. */
-  | 'rebuild'
   /** Something in the request, the account or the contract must change first. */
   | 'fix_request'
   | 'wait_and_retry'

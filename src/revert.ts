@@ -8,9 +8,20 @@ const MAX_VALUES = 10_000
 const MAX_DEPTH = 16
 const MAX_TEXT_BYTES = 1_000_000
 
+const isSpace = (letter: string | undefined): boolean => letter === ' ' || letter === '\t' || letter === '\r' || letter === '\n'
+
+/** A loop and not a regular expression, which takes quadratic time on long runs of spaces. */
+export function trim(text: string): string {
+  let start = 0
+  let end = text.length
+  while (start < end && isSpace(text[start])) start++
+  while (end > start && isSpace(text[end - 1])) end--
+  return text.slice(start, end)
+}
+
 /** Lower-case hex without 0x, or undefined if the text is not whole bytes of hex. */
 export function normalizeHex(text: string): string | undefined {
-  const hex = text.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '').replace(/^0x/i, '')
+  const hex = trim(text).replace(/^0x/i, '')
   return hex.length % 2 === 0 && /^[0-9a-fA-F]*$/.test(hex) ? hex.toLowerCase() : undefined
 }
 

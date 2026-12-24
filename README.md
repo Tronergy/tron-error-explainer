@@ -6,7 +6,7 @@ This library takes what you got (a reply from the node, an exception, a hex mess
 
 - what it means and what usually causes it, with the decoded revert reason if the data holds one
 - **if the transaction may still land**, so that you do not pay twice
-- what to do next: send the same bytes again, check the status first, build a new transaction, or fix something
+- what to do next: send the same bytes again, check the status first, wait, or fix something
 
 It works offline with any client (TronWeb, tronpy, plain HTTP). No dependencies, no API key. For JavaScript, TypeScript and Python, and as a command.
 
@@ -81,17 +81,20 @@ const reply = await tronWeb.trx.sendRawTransaction(signed)
 const { code, reason, nextStep } = explainTronError(reply)
 
 switch (nextStep) {
-  case 'resend_same_bytes': // send the same signed transaction again: same txID, so it cannot be paid twice
-  case 'wait_and_retry': // the same, but later
-  case 'check_status_first': // look up signed.txID with gettransactioninfobyid before anything else
-  case 'rebuild': // build, sign and send a new transaction
-  case 'fix_request': // something must change first: read code and reason
+  case 'resend_same_bytes':
+    break // send the same signed transaction again: same txID, so it cannot be paid twice
+  case 'wait_and_retry':
+    break // the same, but later
+  case 'check_status_first':
+    break // look up signed.txID with gettransactioninfobyid before anything else
+  case 'fix_request':
+    break // something must change first: read code and reason
 }
 ```
 
 An accepted broadcast gives `check_status_first` too, because accepted is not the same as confirmed.
 
-`mayHaveLanded` is about **this one reply**. If you sent the same transaction before, or to another node, look up its txID first, whatever this reply says. Build a new transaction only after the old one has expired and its txID is still unknown.
+`mayHaveLanded` is about **this one reply**. If you sent the same transaction before, or to another node, look up its txID first, whatever this reply says. No `nextStep` says "build a new transaction at once", because that is how people pay twice. Build a new transaction only after the old one has expired and its txID is still unknown.
 
 ## Why does my USDT transfer revert?
 
@@ -140,6 +143,8 @@ balance_too_low
 
 `explain_tron_error` also takes exceptions, for example those of tronpy and requests. The command is `python -m tron_error_explainer '<JSON, hex or text>'`.
 
+If `explain_usdt_revert` fails with `CERTIFICATE_VERIFY_FAILED` on a Mac, your Python has no root certificates yet. For Python from python.org, run `Install Certificates.command` in its folder under Applications.
+
 ## The errors in short
 
 <!-- table -->
@@ -150,7 +155,7 @@ balance_too_low
 | `CONTRACT_EXE_ERROR` | The node could not execute the contract when it checked the transaction, so it did not accept it. | no | `fix_request` |
 | `BANDWITH_ERROR` | The sender cannot pay for the size of the transaction. The node refused it. | no | `fix_request` |
 | `DUP_TRANSACTION_ERROR` | This node has seen the same transaction before. That is neither a success nor a failure. | possible | `check_status_first` |
-| `TAPOS_ERROR` | The transaction names a reference block that this node does not have. The node refused it. | no | `rebuild` |
+| `TAPOS_ERROR` | The transaction names a reference block that this node does not have. The node refused it. | no | `check_status_first` |
 | `TOO_BIG_TRANSACTION_ERROR` | The transaction is larger than the network allows. The node refused it. | no | `fix_request` |
 | `TRANSACTION_EXPIRATION_ERROR` | The node refused the transaction because of its expiration time. | no | `check_status_first` |
 | `SERVER_BUSY`, "Server busy." | The node has too many waiting transactions and did not look at this one. | no | `resend_same_bytes` |
@@ -185,6 +190,7 @@ These are the codes of the network, spelled as the node spells them (`BANDWITH_E
 - `mayHaveLanded: 'yes'` means that the node has the transaction in a block. The last blocks are not final yet.
 - `UNKNOWN` is also a value of the network itself. In that case `meaning` says so.
 - A bare hex string can be call data and not an error. The library cannot always tell, and says "if this data comes from a revert".
+- One input is one reply. Do not pass a log that holds several attempts: the answer is then about one of them only.
 - Codes must be names, not the numbers that some gRPC clients print.
 - `explainUsdtRevert` works for USDT on mainnet only. The state can change between its calls.
 
@@ -200,7 +206,7 @@ The JavaScript and the Python version read the same table and must give the same
 
 ## Who makes this
 
-Made by [Tronergy](https://docs.tronergy.io), a service that rents TRON energy. The library does not need us, does not call our servers and does not track you.
+Made by [Tronergy](https://docs.tronergy.io), a service that rents TRON energy. The library is not an official TRON or Tether project. It does not need us, does not call our servers and does not track you.
 
 Does renting energy help with your error? It helps with `OUT_OF_ENERGY` when the cause is too little energy or TRX. It does not help when `fee_limit` is too low, and never with a revert.
 

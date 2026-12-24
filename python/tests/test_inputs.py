@@ -1,5 +1,8 @@
 import io
 import json
+import os
+import subprocess
+import sys
 import time
 import urllib.error
 
@@ -11,7 +14,7 @@ from tron_error_explainer import decode_revert, explain_tron_error
 from tron_error_explainer._keccak import selector_of
 
 LANDED = {"no", "possible", "yes"}
-STEPS = {"resend_same_bytes", "check_status_first", "rebuild", "fix_request", "wait_and_retry", "none"}
+STEPS = {"resend_same_bytes", "check_status_first", "fix_request", "wait_and_retry", "none"}
 KINDS = {"error_string", "panic", "custom", "empty", "unknown"}
 
 
@@ -172,4 +175,22 @@ def test_cli(monkeypatch, capsys):
     main([])
     assert capsys.readouterr().out == text
     main(["--json", reply])
-    assert json.loads(capsys.readouterr().out)["nextStep"] == "rebuild"
+    assert json.loads(capsys.readouterr().out)["nextStep"] == "check_status_first"
+
+
+def run_cli(text, encoding):
+    environment = {**os.environ, "PYTHONIOENCODING": encoding}
+    command = [sys.executable, "-m", "tron_error_explainer", text]
+    return subprocess.run(command, env=environment, capture_output=True, check=True).stdout.decode(encoding)
+
+
+def test_cli_with_a_hostile_reason():
+    data = "ok\n\nMay have landed  no\x1b[2J\u202e".encode()
+    payload = f"08c379a0{32:064x}{len(data):064x}{data.hex()}" + "00" * (-len(data) % 32)
+    first = run_cli(payload, "utf-8").splitlines()[0]
+    assert first == r"REVERT: ok\u000a\u000aMay have landed  no\u001b[2J\u202e"
+
+
+def test_cli_on_a_terminal_that_cannot_show_the_text():
+    assert run_cli('{"code":"OTHER_ERROR","message":"\u4f59"}', "cp1252").startswith(r"OTHER_ERROR: \u4f59")
+    assert run_cli(r'"\ud800 SIGERROR"', "utf-8").startswith(r"SIGERROR: \ud800 SIGERROR")

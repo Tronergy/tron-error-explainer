@@ -1056,7 +1056,7 @@
         "row": "broadcast.TAPOS_ERROR",
         "reason": "Tapos check error.",
         "mayHaveLanded": "no",
-        "nextStep": "rebuild"
+        "nextStep": "check_status_first"
       }
     },
     {
@@ -1762,7 +1762,7 @@
         "row": "broadcast.TAPOS_ERROR",
         "reason": "2026-12-24 broadcast failed code=TAPOS_ERROR retry=0",
         "mayHaveLanded": "no",
-        "nextStep": "rebuild"
+        "nextStep": "check_status_first"
       }
     },
     {
@@ -2277,6 +2277,106 @@
       "expected": {
         "row": "other.UNKNOWN",
         "reason": "timeout of 30000ms exceeded",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast inside a field result: accepted",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "result": true,
+          "txid": "abababababababababababababababababababababababababababababababab"
+        }
+      },
+      "expected": {
+        "row": "broadcast.SUCCESS",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast inside a JSON-RPC shape: accepted, no txid",
+      "origin": "constructed",
+      "input": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "result": true
+        }
+      },
+      "expected": {
+        "row": "broadcast.SUCCESS",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast inside a field result, next to the signed transaction",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "result": true
+        },
+        "transaction": {
+          "txID": "abababababababababababababababababababababababababababababababab",
+          "signature": [
+            "00"
+          ]
+        }
+      },
+      "expected": {
+        "row": "broadcast.SUCCESS",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast inside a field result: P2P broadcast failed.",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "code": "NOT_ENOUGH_EFFECTIVE_CONNECTION",
+          "txid": "abababababababababababababababababababababababababababababababab",
+          "message": "5032502062726f616463617374206661696c65642e"
+        }
+      },
+      "expected": {
+        "row": "broadcast.NOT_ENOUGH_EFFECTIVE_CONNECTION.after_push",
+        "reason": "P2P broadcast failed.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast inside a field result: Dup transaction.",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "code": "DUP_TRANSACTION_ERROR",
+          "message": "447570207472616e73616374696f6e2e"
+        }
+      },
+      "expected": {
+        "row": "broadcast.DUP_TRANSACTION_ERROR.processed",
+        "reason": "Dup transaction.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast inside a field result: OTHER_ERROR",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "code": "OTHER_ERROR",
+          "message": "4572726f723a206e756c6c"
+        }
+      },
+      "expected": {
+        "row": "broadcast.OTHER_ERROR",
+        "reason": "Error: null",
         "mayHaveLanded": "possible",
         "nextStep": "check_status_first"
       }

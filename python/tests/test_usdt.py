@@ -1,5 +1,6 @@
 import json
 import os
+import socket
 import threading
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -22,8 +23,10 @@ def fake_node(answers):
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers["content-length"])))
             seen.append((self.path, self.headers, body))
-            status, text = answers[min(len(seen), len(answers)) - 1]
+            status, text, *location = answers[min(len(seen), len(answers)) - 1]
             self.send_response(status)
+            for url in location:
+                self.send_header("location", url)
             self.end_headers()
             self.wfile.write(text.encode())
 
@@ -57,6 +60,17 @@ def test_sends_the_extra_headers():
     with fake_node([(200, json.dumps(CASES[3]["calls"][0]["response"]))]) as (node, seen):
         explain_usdt_revert(node=node, sender=SENDER, to=SENDER, amount=1, headers={"TRON-PRO-API-KEY": "test"})
     assert seen[0][1]["tron-pro-api-key"] == "test"
+
+
+@pytest.mark.parametrize("status", [301, 302, 307])
+def test_does_not_follow_a_redirect(status):
+    with socket.create_server(("127.0.0.1", 0)) as other:
+        other.setblocking(False)
+        url = f"http://127.0.0.1:{other.getsockname()[1]}"
+        with fake_node([(status, "", url)]) as (node, _), pytest.raises(RuntimeError, match=f"HTTP {status}"):
+            explain_usdt_revert(node=node, sender=SENDER, to=SENDER, amount=1, headers={"TRON-PRO-API-KEY": "test"})
+        with pytest.raises(BlockingIOError):
+            other.accept()
 
 
 @pytest.mark.parametrize(

@@ -73,6 +73,8 @@ export async function explainUsdtRevert(transfer: UsdtTransfer): Promise<UsdtRev
     const response = await fetch(url, {
       method: 'POST',
       headers: { ...transfer.headers, 'content-type': 'application/json' },
+      // Do not follow: another host would get the headers, which can hold an API key.
+      redirect: 'manual',
       body: JSON.stringify({
         owner_address: toHexAddress(caller),
         contract_address: toHexAddress(await addressWord(USDT)),
