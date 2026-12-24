@@ -11,7 +11,7 @@ This library takes what you got (a reply from the node, an exception, a hex mess
 It works offline with any client (TronWeb, tronpy, plain HTTP). No dependencies, no API key. For JavaScript, TypeScript and Python, and as a command.
 
 ```sh
-npx tron-error-explainer '{"code":"DUP_TRANSACTION_ERROR","message":"5472616e73616374696f6e20616c7265616479206578697374732e"}'
+npx https://github.com/Tronergy/tron-error-explainer/releases/download/v0.1.0/tron-error-explainer-0.1.0.tgz '{"code":"DUP_TRANSACTION_ERROR","message":"5472616e73616374696f6e20616c7265616479206578697374732e"}'
 ```
 
 ```text
@@ -28,8 +28,11 @@ Source           https://github.com/tronprotocol/java-tron/blob/d0c6f76fc811345e
 ## Install
 
 ```sh
-npm install tron-error-explainer   # Node.js 20 or newer, ESM and CommonJS, types included
-pip install tron-error-explainer   # Python 3.9 or newer
+# Node.js 20 or newer, ESM and CommonJS, types included
+npm install https://github.com/Tronergy/tron-error-explainer/releases/download/v0.1.0/tron-error-explainer-0.1.0.tgz
+
+# Python 3.9 or newer
+pip install tron-error-explainer
 ```
 
 ## Get the revert reason behind "REVERT opcode executed"
