@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tgz
+__pycache__/
+*.egg-info/
+.hypothesis/
+.pytest_cache/
+.venv/

@@ -1,0 +1,996 @@
+[
+  {
+    "name": "balance too low",
+    "origin": "recorded",
+    "node": "https://tron-rpc.publicnode.com",
+    "date": "2026-12-24T19:31:56.046Z",
+    "transfer": {
+      "from": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+      "to": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "amount": "99999999999999999"
+    },
+    "expected": {
+      "cause": "balance_too_low",
+      "details": {
+        "simulation": "reverted",
+        "amount": "99999999999999999",
+        "paused": false,
+        "blacklisted": false,
+        "toIsZeroAddress": false,
+        "balance": "1898198824"
+      }
+    },
+    "calls": [
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "transfer(address,uint256)",
+          "parameter": "000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "a9059cbb000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140714279
+            },
+            "ret": [
+              {
+                "ret": "FAILED",
+                "contractRet": "REVERT"
+              }
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff70a7baa7ccaa34",
+            "txID": "f961cef6e6e197f0d8802c9dd0a45e28dfb4d391574192894b3d3c0bba3d63bb",
+            "visible": false
+          },
+          "constant_result": [
+            ""
+          ],
+          "result": {
+            "result": true,
+            "message": "524556455254206f70636f6465206578656375746564"
+          },
+          "energy_used": 8624,
+          "energy_penalty": 6640
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "paused()",
+          "parameter": ""
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "5c975abb"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140714872
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345a6d081f12690a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412340a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c22045c975abb70f8bea7ccaa34",
+            "txID": "6e0ab05873cbc902de272829ea701efee66a51709fcdc7dfc08371da9409aec6",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 2731,
+          "energy_penalty": 2103
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "isBlackListed(address)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "e47d6060000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140715473
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345a8e01081f1289010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412540a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2224e47d6060000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c1870d1c3a7ccaa34",
+            "txID": "a180ddcd2ea2b91779a7cd721ddd4ca5e208a7dd71674def0f3c13a3b9397878",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 4658,
+          "energy_penalty": 3587
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "balanceOf(address)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "70a08231000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140716062
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345a8e01081f1289010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412540a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c222470a08231000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18709ec8a7ccaa34",
+            "txID": "0512e6fa7a34805cdb8177749922660be7a77df8f71cb218bc5e270c29e0ccdd",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000071243728"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 4062,
+          "energy_penalty": 3127
+        }
+      }
+    ]
+  },
+  {
+    "name": "sender on the USDT blacklist",
+    "origin": "recorded",
+    "node": "https://tron-rpc.publicnode.com",
+    "date": "2026-12-24T19:31:57.847Z",
+    "transfer": {
+      "from": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "to": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+      "amount": "1"
+    },
+    "expected": {
+      "cause": "sender_blacklisted",
+      "details": {
+        "simulation": "reverted",
+        "amount": "1",
+        "paused": false,
+        "blacklisted": true
+      }
+    },
+    "calls": [
+      {
+        "request": {
+          "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "transfer(address,uint256)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c180000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "a9059cbb000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c180000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140716665
+            },
+            "ret": [
+              {
+                "ret": "FAILED",
+                "contractRet": "REVERT"
+              }
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541a614f803b6fd780986a42c78ec9c7f77e6ded13c121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18000000000000000000000000000000000000000000000000000000000000000170f9cca7ccaa34",
+            "txID": "978f146f1e1394a334b8a9968d7db7c216796d84350f49f1f5a7d7fdaf57ebf5",
+            "visible": false
+          },
+          "constant_result": [
+            ""
+          ],
+          "result": {
+            "result": true,
+            "message": "524556455254206f70636f6465206578656375746564"
+          },
+          "energy_used": 4466,
+          "energy_penalty": 3440
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "paused()",
+          "parameter": ""
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "5c975abb"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140717257
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345a6d081f12690a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412340a1541a614f803b6fd780986a42c78ec9c7f77e6ded13c121541a614f803b6fd780986a42c78ec9c7f77e6ded13c22045c975abb70c9d1a7ccaa34",
+            "txID": "42bb534e8323d29b0dbce39d21fd71ee52abe285477e38620b2aa4993c779c92",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 2731,
+          "energy_penalty": 2103
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "isBlackListed(address)",
+          "parameter": "000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6693",
+              "ref_block_hash": "f845fcaf277f239e",
+              "expiration": 1798140777000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "e47d6060000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140717843
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266932208f845fcaf277f239e40a8a4abccaa345a8e01081f1289010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412540a1541a614f803b6fd780986a42c78ec9c7f77e6ded13c121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2224e47d6060000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c7093d6a7ccaa34",
+            "txID": "fa200fc3123ed512948bdb086b9ce55d1018053e45514eb3858bcaf00caaab63",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 4658,
+          "energy_penalty": 3587
+        }
+      }
+    ]
+  },
+  {
+    "name": "transferFrom without an approval",
+    "origin": "recorded",
+    "node": "https://tron-rpc.publicnode.com",
+    "date": "2026-12-24T19:32:00.811Z",
+    "transfer": {
+      "from": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+      "to": "413b189f0c6000ab33c4cf983767972f28dcfe3e03",
+      "amount": "1",
+      "spender": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+    },
+    "expected": {
+      "cause": "allowance_too_low",
+      "details": {
+        "simulation": "reverted",
+        "amount": "1",
+        "paused": false,
+        "blacklisted": false,
+        "toIsZeroAddress": false,
+        "balance": "1898198824",
+        "allowance": "0"
+      }
+    },
+    "calls": [
+      {
+        "request": {
+          "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "transferFrom(address,address,uint256)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c180000000000000000000000003b189f0c6000ab33c4cf983767972f28dcfe3e030000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6693",
+              "ref_block_hash": "f845fcaf277f239e",
+              "expiration": 1798140777000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "23b872dd000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c180000000000000000000000003b189f0c6000ab33c4cf983767972f28dcfe3e030000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140718457
+            },
+            "ret": [
+              {
+                "ret": "FAILED",
+                "contractRet": "REVERT"
+              }
+            ],
+            "raw_data_hex": "0a0266932208f845fcaf277f239e40a8a4abccaa345acf01081f12ca010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e74726163741294010a1541a614f803b6fd780986a42c78ec9c7f77e6ded13c121541a614f803b6fd780986a42c78ec9c7f77e6ded13c226423b872dd000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c180000000000000000000000003b189f0c6000ab33c4cf983767972f28dcfe3e03000000000000000000000000000000000000000000000000000000000000000170f9daa7ccaa34",
+            "txID": "7193bb56cc90e66b24bc234cd3b6fe640605895eb6cdc974f0c1c75fa31f5fbc",
+            "visible": false
+          },
+          "constant_result": [
+            ""
+          ],
+          "result": {
+            "result": true,
+            "message": "524556455254206f70636f6465206578656375746564"
+          },
+          "energy_used": 5947,
+          "energy_penalty": 4581
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "paused()",
+          "parameter": ""
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6693",
+              "ref_block_hash": "f845fcaf277f239e",
+              "expiration": 1798140777000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "5c975abb"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140719056
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266932208f845fcaf277f239e40a8a4abccaa345a6d081f12690a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412340a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c22045c975abb70d0dfa7ccaa34",
+            "txID": "232ea1c9953ddc4e927f082c2e853ebeaa5f68d6d3578b22154b0e21a59a64db",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 2731,
+          "energy_penalty": 2103
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "isBlackListed(address)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6693",
+              "ref_block_hash": "f845fcaf277f239e",
+              "expiration": 1798140777000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "e47d6060000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140719651
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266932208f845fcaf277f239e40a8a4abccaa345a8e01081f1289010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412540a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2224e47d6060000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c1870a3e4a7ccaa34",
+            "txID": "eee4b29a7b45c9cfe7cd194e9f8695cfe69479bf1595279a184be12711ca760f",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 4658,
+          "energy_penalty": 3587
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "balanceOf(address)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6693",
+              "ref_block_hash": "f845fcaf277f239e",
+              "expiration": 1798140777000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "70a08231000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140720239
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266932208f845fcaf277f239e40a8a4abccaa345a8e01081f1289010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412540a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c222470a08231000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c1870efe8a7ccaa34",
+            "txID": "fbf3752be12effb9cac3b94b8e10fd55dc8ca0b658c11976c4bfe61d03193b73",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000071243728"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 4062,
+          "energy_penalty": 3127
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "allowance(address,address)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6694",
+              "ref_block_hash": "59de6d3aea7a6f11",
+              "expiration": 1798140780000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "dd62ed3e000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140720827
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a026694220859de6d3aea7a6f1140e0bbabccaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244dd62ed3e000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c70bbeda7ccaa34",
+            "txID": "5fddaeca930e664fa08bef289e1584bf03fc41191ddb1c742da6ea14b42f20fc",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 5664,
+          "energy_penalty": 4361
+        }
+      }
+    ]
+  },
+  {
+    "name": "transfer that works",
+    "origin": "recorded",
+    "node": "https://tron-rpc.publicnode.com",
+    "date": "2026-12-24T19:32:01.401Z",
+    "transfer": {
+      "from": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+      "to": "413b189f0c6000ab33c4cf983767972f28dcfe3e03",
+      "amount": "1"
+    },
+    "expected": {
+      "cause": "not_found",
+      "details": {
+        "simulation": "ok",
+        "amount": "1"
+      }
+    },
+    "calls": [
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "transfer(address,uint256)",
+          "parameter": "0000000000000000000000003b189f0c6000ab33c4cf983767972f28dcfe3e030000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6694",
+              "ref_block_hash": "59de6d3aea7a6f11",
+              "expiration": 1798140780000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "a9059cbb0000000000000000000000003b189f0c6000ab33c4cf983767972f28dcfe3e030000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140721413
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a026694220859de6d3aea7a6f1140e0bbabccaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb0000000000000000000000003b189f0c6000ab33c4cf983767972f28dcfe3e0300000000000000000000000000000000000000000000000000000000000000017085f2a7ccaa34",
+            "txID": "9c2c87d3c931e383143268ce181d6b4e068a7438425b409b327a52eb712d4083",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 64285,
+          "logs": [
+            {
+              "address": "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "topics": [
+                "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                "0000000000000000000000003b189f0c6000ab33c4cf983767972f28dcfe3e03"
+              ],
+              "data": "0000000000000000000000000000000000000000000000000000000000000001"
+            }
+          ],
+          "energy_penalty": 49635
+        }
+      }
+    ]
+  },
+  {
+    "name": "transfer to the zero address",
+    "origin": "recorded",
+    "node": "https://tron-rpc.publicnode.com",
+    "date": "2026-12-24T19:32:03.158Z",
+    "transfer": {
+      "from": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+      "to": "410000000000000000000000000000000000000000",
+      "amount": "1"
+    },
+    "expected": {
+      "cause": "not_found",
+      "details": {
+        "simulation": "reverted",
+        "amount": "1",
+        "paused": false,
+        "blacklisted": false,
+        "toIsZeroAddress": true
+      }
+    },
+    "calls": [
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "transfer(address,uint256)",
+          "parameter": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6694",
+              "ref_block_hash": "59de6d3aea7a6f11",
+              "expiration": 1798140780000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "a9059cbb00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140722003
+            },
+            "ret": [
+              {
+                "ret": "FAILED",
+                "contractRet": "REVERT"
+              }
+            ],
+            "raw_data_hex": "0a026694220859de6d3aea7a6f1140e0bbabccaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000170d3f6a7ccaa34",
+            "txID": "ded4333dab4a8caa5376201fd4ae06f2f09481ed7d7ea54bf99e886d7aad6fb8",
+            "visible": false
+          },
+          "constant_result": [
+            ""
+          ],
+          "result": {
+            "result": true,
+            "message": "524556455254206f70636f6465206578656375746564"
+          },
+          "energy_used": 7896,
+          "energy_penalty": 6079
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "paused()",
+          "parameter": ""
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6694",
+              "ref_block_hash": "59de6d3aea7a6f11",
+              "expiration": 1798140780000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "5c975abb"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140722589
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a026694220859de6d3aea7a6f1140e0bbabccaa345a6d081f12690a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412340a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c22045c975abb709dfba7ccaa34",
+            "txID": "8c2fd150a62a8a8e41bf5e894f45dc296df08e0d5e8e8ccc186eac16928b8806",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 2731,
+          "energy_penalty": 2103
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "isBlackListed(address)",
+          "parameter": "000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6694",
+              "ref_block_hash": "59de6d3aea7a6f11",
+              "expiration": 1798140780000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "e47d6060000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140723176
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a026694220859de6d3aea7a6f1140e0bbabccaa345a8e01081f1289010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412540a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2224e47d6060000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c1870e8ffa7ccaa34",
+            "txID": "acd0331d531820efef406e667c333e76bd2c2f066c0718bcdc8c8ae8d07e3dae",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 4658,
+          "energy_penalty": 3587
+        }
+      }
+    ]
+  },
+  {
+    "name": "token paused",
+    "origin": "constructed",
+    "transfer": {
+      "from": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+      "to": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "amount": "99999999999999999"
+    },
+    "expected": {
+      "cause": "token_paused",
+      "details": {
+        "simulation": "reverted",
+        "amount": "99999999999999999",
+        "paused": true
+      }
+    },
+    "calls": [
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "transfer(address,uint256)",
+          "parameter": "000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff"
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "a9059cbb000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140714279
+            },
+            "ret": [
+              {
+                "ret": "FAILED",
+                "contractRet": "REVERT"
+              }
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff70a7baa7ccaa34",
+            "txID": "f961cef6e6e197f0d8802c9dd0a45e28dfb4d391574192894b3d3c0bba3d63bb",
+            "visible": false
+          },
+          "constant_result": [
+            ""
+          ],
+          "result": {
+            "result": true,
+            "message": "524556455254206f70636f6465206578656375746564"
+          },
+          "energy_used": 8624,
+          "energy_penalty": 6640
+        }
+      },
+      {
+        "request": {
+          "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "function_selector": "paused()",
+          "parameter": ""
+        },
+        "status": 200,
+        "response": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "6692",
+              "ref_block_hash": "a968ede42e9f3362",
+              "expiration": 1798140774000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                      "data": "5c975abb"
+                    },
+                    "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                  },
+                  "type": "TriggerSmartContract"
+                }
+              ],
+              "timestamp": 1798140714872
+            },
+            "ret": [
+              {}
+            ],
+            "raw_data_hex": "0a0266922208a968ede42e9f336240f08cabccaa345a6d081f12690a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412340a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c22045c975abb70f8bea7ccaa34",
+            "txID": "6e0ab05873cbc902de272829ea701efee66a51709fcdc7dfc08371da9409aec6",
+            "visible": false
+          },
+          "constant_result": [
+            "0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "result": {
+            "result": true
+          },
+          "energy_used": 2731,
+          "energy_penalty": 2103
+        }
+      }
+    ],
+    "note": "The recorded answers of the first case, with paused() changed to 1. USDT was not paused on the recording date."
+  }
+]

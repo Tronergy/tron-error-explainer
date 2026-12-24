@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tron-error-explainer"
+version = "0.1.0"
+description = "Explains TRON errors: decodes the reason behind 'REVERT opcode executed', hex messages and codes such as SIGERROR, TAPOS_ERROR and DUP_TRANSACTION_ERROR, and says if the transaction may still land and what to do next. Offline, no dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tronergy", email = "tronergy.io@gmail.com" }]
+keywords = ["tron", "tronpy", "trc20", "usdt", "error", "revert", "revert-reason", "decode", "sigerror", "tapos-error", "dup-transaction-error", "contract-validate-error", "bandwith-error", "transaction-expiration-error", "out-of-energy"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Debuggers",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Tronergy/tron-error-explainer"
+Issues = "https://github.com/Tronergy/tron-error-explainer/issues"
+Changelog = "https://github.com/Tronergy/tron-error-explainer/blob/main/CHANGELOG.md"
+
+[project.scripts]
+tron-error-explainer = "tron_error_explainer.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tron_error_explainer"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

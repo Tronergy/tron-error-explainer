@@ -1,0 +1,2921 @@
+{
+  "explain": [
+    {
+      "name": "call: SunSwap router revert with a reason",
+      "origin": "recorded",
+      "node": "https://api.trongrid.io",
+      "path": "/wallet/triggerconstantcontract",
+      "date": "2026-12-24T19:22:04Z",
+      "input": {
+        "transaction": {
+          "raw_data": {
+            "ref_block_bytes": "65cd",
+            "ref_block_hash": "71a31ce76382ec09",
+            "expiration": 1798140183000,
+            "contract": [
+              {
+                "parameter": {
+                  "value": {
+                    "owner_address": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+                    "contract_address": "TKzxdSv2FZKQrEqkKVgp5DcwEXBEKMg2Ax",
+                    "data": "d06ca61f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000002000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c"
+                  },
+                  "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                },
+                "type": "TriggerSmartContract"
+              }
+            ],
+            "timestamp": 1798140124651
+          },
+          "ret": [
+            {
+              "ret": "FAILED"
+            }
+          ],
+          "raw_data_hex": "0a0265cd220871a31ce76382ec0940d88387ccaa345a9002081f128b020a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412d5010a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c181215416e0617948fe030a7e4970f8389d4ad295f249b7e22a401d06ca61f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000002000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c70ebbb83ccaa34",
+          "txID": "749855f469e2c51ada5400275ed0db5132e36b04136fedd7ae1c55b29a6d3ed7",
+          "visible": true
+        },
+        "constant_result": [
+          "08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002b556e697377617056324c6962726172793a20494e53554646494349454e545f494e5055545f414d4f554e54000000000000000000000000000000000000000000"
+        ],
+        "result": {
+          "result": true,
+          "message": "REVERT opcode executed"
+        },
+        "energy_used": 3114,
+        "internal_transactions": [
+          {
+            "hash": "50c6027b931c6ef249476fd7a3ef9571adc2eede648c96d335db53e4ec1dc976",
+            "caller_address": "TKzxdSv2FZKQrEqkKVgp5DcwEXBEKMg2Ax",
+            "transferTo_address": "TFGDbUyP8xez44C76fin3bn3Ss6jugoUwJ",
+            "callValueInfo": [
+              {}
+            ],
+            "note": "63616c6c"
+          }
+        ]
+      },
+      "expected": {
+        "row": "vm.REVERT.error_string",
+        "reason": "UniswapV2Library: INSUFFICIENT_INPUT_AMOUNT",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "call: USDT revert without a reason, result.result is true",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/triggerconstantcontract",
+      "date": "2026-12-24T19:22:05Z",
+      "input": {
+        "transaction": {
+          "raw_data": {
+            "ref_block_bytes": "65cd",
+            "ref_block_hash": "71a31ce76382ec09",
+            "expiration": 1798140183000,
+            "contract": [
+              {
+                "parameter": {
+                  "value": {
+                    "owner_address": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+                    "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+                    "data": "a9059cbb000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff"
+                  },
+                  "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                },
+                "type": "TriggerSmartContract"
+              }
+            ],
+            "timestamp": 1798140125321
+          },
+          "ret": [
+            {
+              "ret": "FAILED",
+              "contractRet": "REVERT"
+            }
+          ],
+          "raw_data_hex": "0a0265cd220871a31ce76382ec0940d88387ccaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb000000000000000000000000a614f803b6fd780986a42c78ec9c7f77e6ded13c000000000000000000000000000000000000000000000000016345785d89ffff7089c183ccaa34",
+          "txID": "e2a943e125ac69695799e4a7af55309c522b0b5599405114b3dd7c68e7afa5dd",
+          "visible": true
+        },
+        "constant_result": [
+          ""
+        ],
+        "result": {
+          "result": true,
+          "message": "REVERT opcode executed"
+        },
+        "energy_used": 8624,
+        "energy_penalty": 6640
+      },
+      "expected": {
+        "row": "vm.REVERT.empty",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "call: works",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/triggerconstantcontract",
+      "date": "2026-12-24T19:22:06Z",
+      "input": {
+        "transaction": {
+          "raw_data": {
+            "ref_block_bytes": "65ce",
+            "ref_block_hash": "375caa8381cd95ca",
+            "expiration": 1798140186000,
+            "contract": [
+              {
+                "parameter": {
+                  "value": {
+                    "owner_address": "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+                    "contract_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+                    "data": "313ce567"
+                  },
+                  "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+                },
+                "type": "TriggerSmartContract"
+              }
+            ],
+            "timestamp": 1798140126654
+          },
+          "ret": [
+            {}
+          ],
+          "raw_data_hex": "0a0265ce2208375caa8381cd95ca40909b87ccaa345a6d081f12690a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412340a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c18121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2204313ce56770becb83ccaa34",
+          "txID": "2fec7da422069544b6b84e6662ef026d65148e4510d6d465f43dad7bf2b2b6da",
+          "visible": true
+        },
+        "constant_result": [
+          "0000000000000000000000000000000000000000000000000000000000000006"
+        ],
+        "result": {
+          "result": true
+        },
+        "energy_used": 2207,
+        "energy_penalty": 1699
+      },
+      "expected": {
+        "row": "simulation.SUCCESS",
+        "mayHaveLanded": "no",
+        "nextStep": "none"
+      }
+    },
+    {
+      "name": "call: no contract at the address",
+      "origin": "recorded",
+      "node": "https://api.trongrid.io",
+      "path": "/wallet/triggerconstantcontract",
+      "date": "2026-12-24T19:22:05Z",
+      "input": {
+        "result": {
+          "code": "CONTRACT_VALIDATE_ERROR",
+          "message": "Smart contract is not exist."
+        }
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.no_contract",
+        "reason": "Smart contract is not exist.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "estimateenergy: switched off",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/estimateenergy",
+      "date": "2026-12-24T19:22:07Z",
+      "input": {
+        "result": {
+          "code": "CONTRACT_VALIDATE_ERROR",
+          "message": "this node does not support estimate energy"
+        }
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.no_estimate",
+        "reason": "this node does not support estimate energy",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "JSON-RPC eth_call: SunSwap router revert",
+      "origin": "recorded",
+      "node": "https://api.trongrid.io",
+      "path": "/jsonrpc",
+      "date": "2026-12-24T19:22:09Z",
+      "input": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+          "code": -32000,
+          "message": "REVERT opcode executed: UniswapV2Library: INSUFFICIENT_INPUT_AMOUNT",
+          "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002b556e697377617056324c6962726172793a20494e53554646494349454e545f494e5055545f414d4f554e54000000000000000000000000000000000000000000"
+        }
+      },
+      "expected": {
+        "row": "vm.REVERT.error_string",
+        "reason": "UniswapV2Library: INSUFFICIENT_INPUT_AMOUNT",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: custom error 675cae38",
+      "origin": "recorded",
+      "node": "https://api.trongrid.io",
+      "path": "/wallet/gettransactioninfobyid",
+      "date": "2026-12-24T19:22:03Z",
+      "txid": "ea1d8eb17a7cd48202f21b7336f2eb80f9f6337fe826977eeaa4975531639aa8",
+      "shortened": [
+        "internal_transactions",
+        "log"
+      ],
+      "input": {
+        "id": "ea1d8eb17a7cd48202f21b7336f2eb80f9f6337fe826977eeaa4975531639aa8",
+        "blockNumber": 89154104,
+        "blockTimeStamp": 1798137318000,
+        "contractResult": [
+          "675cae38"
+        ],
+        "contract_address": "41a31d689a84244bc01be56e07aeafb7686f56bb89",
+        "receipt": {
+          "energy_usage": 2375,
+          "origin_energy_usage": 235089,
+          "energy_usage_total": 237464,
+          "net_usage": 1563,
+          "result": "REVERT"
+        },
+        "result": "FAILED",
+        "resMessage": "524556455254206f70636f6465206578656375746564"
+      },
+      "expected": {
+        "row": "vm.REVERT.custom",
+        "reason": "custom error 675cae38",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: USDT transfer reverted without a reason",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/gettransactioninfobyid",
+      "date": "2026-12-24T19:22:50Z",
+      "txid": "e28e9e796115ed13743d81d9bf2e53b91a00bcd1009ba4bc08298f8076284ef0",
+      "input": {
+        "id": "e28e9e796115ed13743d81d9bf2e53b91a00bcd1009ba4bc08298f8076284ef0",
+        "fee": 1209400,
+        "blockNumber": 89154099,
+        "blockTimeStamp": 1798137303000,
+        "contractResult": [
+          ""
+        ],
+        "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+        "receipt": {
+          "energy_fee": 862400,
+          "energy_usage_total": 8624,
+          "net_fee": 347000,
+          "result": "REVERT",
+          "energy_penalty_total": 6640
+        },
+        "result": "FAILED",
+        "resMessage": "524556455254206f70636f6465206578656375746564"
+      },
+      "expected": {
+        "row": "vm.REVERT.empty",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: revert with TRANSFER_FROM_FAILED",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/gettransactioninfobyid",
+      "date": "2026-12-24T19:22:51Z",
+      "txid": "67fb1208d27976042d7cfa8607f42402ea74824eb73220e1d3cc7a96f4379102",
+      "shortened": [
+        "internal_transactions"
+      ],
+      "input": {
+        "id": "67fb1208d27976042d7cfa8607f42402ea74824eb73220e1d3cc7a96f4379102",
+        "blockNumber": 89154083,
+        "blockTimeStamp": 1798137255000,
+        "contractResult": [
+          "08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000145452414e534645525f46524f4d5f4641494c4544000000000000000000000000"
+        ],
+        "contract_address": "41a31d689a84244bc01be56e07aeafb7686f56bb89",
+        "receipt": {
+          "energy_usage": 3678,
+          "origin_energy_usage": 364058,
+          "energy_usage_total": 367736,
+          "net_usage": 795,
+          "result": "REVERT",
+          "energy_penalty_total": 110531
+        },
+        "result": "FAILED",
+        "resMessage": "524556455254206f70636f6465206578656375746564"
+      },
+      "expected": {
+        "row": "vm.REVERT.error_string",
+        "reason": "TRANSFER_FROM_FAILED",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: USDT transfer out of energy",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/gettransactioninfobyid",
+      "date": "2026-12-24T19:22:51Z",
+      "txid": "75320c6979b10ca0e08a91f0b65696b777931ed126dcc7372f384592606b62de",
+      "input": {
+        "id": "75320c6979b10ca0e08a91f0b65696b777931ed126dcc7372f384592606b62de",
+        "blockNumber": 89154085,
+        "blockTimeStamp": 1798137261000,
+        "contractResult": [
+          ""
+        ],
+        "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+        "receipt": {
+          "net_usage": 345,
+          "result": "OUT_OF_ENERGY"
+        },
+        "result": "FAILED",
+        "resMessage": "4e6f7420656e6f75676820656e6572677920666f722027505553483127206f7065726174696f6e20657865637574696e673a20637572496e766f6b65456e657267794c696d69745b305d2c206375724f70456e657267795b335d2c2070656e616c7479456e657267795b31305d2c2075736564456e657267795b305d"
+      },
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "reason": "Not enough energy for 'PUSH1' operation executing: curInvokeEnergyLimit[0], curOpEnergy[3], penaltyEnergy[10], usedEnergy[0]",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: USDT transfer that worked",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/gettransactioninfobyid",
+      "date": "2026-12-24T19:22:52Z",
+      "txid": "926a2a38b4de0bb571d9390d004442d3450fc86bfb765d0ddd06e9a7dbb6b896",
+      "input": {
+        "id": "926a2a38b4de0bb571d9390d004442d3450fc86bfb765d0ddd06e9a7dbb6b896",
+        "blockNumber": 89154104,
+        "blockTimeStamp": 1798137318000,
+        "contractResult": [
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+        "receipt": {
+          "energy_usage": 130284,
+          "origin_energy_usage": 1,
+          "energy_usage_total": 130285,
+          "net_usage": 345,
+          "result": "SUCCESS",
+          "energy_penalty_total": 100635
+        },
+        "log": [
+          {
+            "address": "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+            "topics": [
+              "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0000000000000000000000007452f02038a6039b730c7ec929a3380ff1b4a6e7",
+              "000000000000000000000000bb0c33f49d4953726576f8f8b3134adf8fdc75dd"
+            ],
+            "data": "0000000000000000000000000000000000000000000000000000000001ab3f00"
+          }
+        ]
+      },
+      "expected": {
+        "row": "vm.SUCCESS",
+        "mayHaveLanded": "yes",
+        "nextStep": "none"
+      }
+    },
+    {
+      "name": "info: transaction without a contract call",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/gettransactioninfobyid",
+      "date": "2026-12-24T19:22:53Z",
+      "txid": "7091c33c6f28aeb5369a57c6b7e9ce67f3d482d1b7f662389840016d91dfe6dc",
+      "input": {
+        "id": "7091c33c6f28aeb5369a57c6b7e9ce67f3d482d1b7f662389840016d91dfe6dc",
+        "blockNumber": 89154104,
+        "blockTimeStamp": 1798137318000,
+        "contractResult": [
+          ""
+        ],
+        "receipt": {
+          "net_usage": 279
+        }
+      },
+      "expected": {
+        "row": "vm.SUCCESS",
+        "mayHaveLanded": "yes",
+        "nextStep": "none"
+      }
+    },
+    {
+      "name": "info: unknown txID gives an empty object",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/gettransactioninfobyid",
+      "date": "2026-12-24T19:22:54Z",
+      "input": {},
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "gettransactionbyid: out of energy, no proof of a block",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/gettransactionbyid",
+      "date": "2026-12-24T19:22:53Z",
+      "txid": "75320c6979b10ca0e08a91f0b65696b777931ed126dcc7372f384592606b62de",
+      "input": {
+        "raw_data": {
+          "ref_block_bytes": "6218",
+          "ref_block_hash": "4e951dd16ae0eb68",
+          "expiration": 1798137315000,
+          "contract": [
+            {
+              "parameter": {
+                "value": {
+                  "owner_address": "41f50101a06821f5c6fa0f812560fd406e9cb34cd1",
+                  "contract_address": "41a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                  "data": "a9059cbb0000000000000000000000002c4b66c160356cfe5b458e1142caf4080495c337000000000000000000000000000000000000000000000000000000001d34ce80"
+                },
+                "type_url": "type.googleapis.com/protocol.TriggerSmartContract"
+              },
+              "type": "TriggerSmartContract"
+            }
+          ],
+          "timestamp": 1798137222000,
+          "fee_limit": 225000000
+        },
+        "signature": [
+          "65b8c895ffad1d51184c5df0c233f29cb2ea393f16d03e077d09d97d57268b1504834b655e5f078fcfc2206df99dd39c076b03c99c460fed6077ba279e5d37b300"
+        ],
+        "ret": [
+          {
+            "contractRet": "OUT_OF_ENERGY"
+          }
+        ],
+        "raw_data_hex": "0a02621822084e951dd16ae0eb6840b8fdd7caaa345aae01081f12a9010a31747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e54726967676572536d617274436f6e747261637412740a1541f50101a06821f5c6fa0f812560fd406e9cb34cd1121541a614f803b6fd780986a42c78ec9c7f77e6ded13c2244a9059cbb0000000000000000000000002c4b66c160356cfe5b458e1142caf4080495c337000000000000000000000000000000000000000000000000000000001d34ce8070f0a6d2caaa349001c0f4a46b",
+        "txID": "75320c6979b10ca0e08a91f0b65696b777931ed126dcc7372f384592606b62de"
+      },
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "createtransaction: balance too low",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/createtransaction",
+      "date": "2026-12-24T19:22:55Z",
+      "input": {
+        "Error": "Validate TransferContract error, balance is not sufficient."
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.trx_balance",
+        "reason": "Validate TransferContract error, balance is not sufficient.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "createtransaction: sender not active",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/createtransaction",
+      "date": "2026-12-24T19:22:55Z",
+      "input": {
+        "Error": "Validate TransferContract error, no OwnerAccount."
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.no_owner",
+        "reason": "Validate TransferContract error, no OwnerAccount.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "createtransaction: to the same address",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/createtransaction",
+      "date": "2026-12-24T19:22:09Z",
+      "input": {
+        "Error": "Cannot transfer TRX to yourself."
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.to_self",
+        "reason": "Cannot transfer TRX to yourself.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "createtransaction: invalid address is not in the table",
+      "origin": "recorded",
+      "node": "https://api.trongrid.io",
+      "path": "/wallet/createtransaction",
+      "date": "2026-12-24T19:22:08Z",
+      "input": {
+        "Error": "class org.tron.core.services.http.JsonFormat$ParseException : 1:19: invalid address for field: protocol.TransferContract.owner_address"
+      },
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "class org.tron.core.services.http.JsonFormat$ParseException : 1:19: invalid address for field: protocol.TransferContract.owner_address",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "getsignweight: damaged signature",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/getsignweight",
+      "date": "2026-12-24T19:22:57Z",
+      "input": {
+        "permission": {
+          "permission_name": "owner",
+          "threshold": 1,
+          "keys": [
+            {
+              "address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+              "weight": 1
+            }
+          ]
+        },
+        "result": {
+          "code": "COMPUTE_ADDRESS_ERROR",
+          "message": "java.security.SignatureException: Header byte out of range: 44"
+        },
+        "transaction": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "65de",
+              "ref_block_hash": "4d17f841667d58bb",
+              "expiration": 1798140234000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "to_address": "410202020202020202020202020202020202020202",
+                      "amount": 1
+                    },
+                    "type_url": "type.googleapis.com/protocol.TransferContract"
+                  },
+                  "type": "TransferContract"
+                }
+              ],
+              "timestamp": 1798140176612
+            },
+            "signature": [
+              "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+            ],
+            "raw_data_hex": "0a0265de22084d17f841667d58bb4090928accaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c181215410202020202020202020202020202020202020202180170e4d186ccaa34",
+            "txID": "a0b97387f413d39ab2b762ebe883ad3ef92fc09b217caf5033c6f54b52ffeee7"
+          },
+          "txid": "a0b97387f413d39ab2b762ebe883ad3ef92fc09b217caf5033c6f54b52ffeee7",
+          "result": {
+            "result": true
+          }
+        }
+      },
+      "expected": {
+        "row": "sign_weight.COMPUTE_ADDRESS_ERROR",
+        "reason": "java.security.SignatureException: Header byte out of range: 44",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "getsignweight: no signature yet",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/getsignweight",
+      "date": "2026-12-24T19:22:57Z",
+      "input": {
+        "permission": {
+          "permission_name": "owner",
+          "threshold": 1,
+          "keys": [
+            {
+              "address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+              "weight": 1
+            }
+          ]
+        },
+        "result": {
+          "code": "NOT_ENOUGH_PERMISSION"
+        },
+        "transaction": {
+          "transaction": {
+            "raw_data": {
+              "ref_block_bytes": "65de",
+              "ref_block_hash": "4d17f841667d58bb",
+              "expiration": 1798140234000,
+              "contract": [
+                {
+                  "parameter": {
+                    "value": {
+                      "owner_address": "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                      "to_address": "410202020202020202020202020202020202020202",
+                      "amount": 1
+                    },
+                    "type_url": "type.googleapis.com/protocol.TransferContract"
+                  },
+                  "type": "TransferContract"
+                }
+              ],
+              "timestamp": 1798140176612
+            },
+            "raw_data_hex": "0a0265de22084d17f841667d58bb4090928accaa345a65080112610a2d747970652e676f6f676c65617069732e636f6d2f70726f746f636f6c2e5472616e73666572436f6e747261637412300a1541891cdb91d149f23b1a45d9c5ca78a88d0cb44c181215410202020202020202020202020202020202020202180170e4d186ccaa34",
+            "txID": "a0b97387f413d39ab2b762ebe883ad3ef92fc09b217caf5033c6f54b52ffeee7"
+          },
+          "txid": "a0b97387f413d39ab2b762ebe883ad3ef92fc09b217caf5033c6f54b52ffeee7",
+          "result": {
+            "result": true
+          }
+        }
+      },
+      "expected": {
+        "row": "sign_weight.NOT_ENOUGH_PERMISSION",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "TronGrid: 429 body without a key",
+      "origin": "recorded",
+      "node": "https://api.trongrid.io",
+      "date": "2026-12-24",
+      "input": {
+        "Error": "request credit rate exceeded the allowed_credit(300 credits/s), and the query server is suspended for 5 s. To obtain higher request quotas and a more stable service, it is recommended to authenticate with an API Key. Please refer to the documentation: https://developers.tron.network/reference/select-network#how-to-get-an-api-key"
+      },
+      "expected": {
+        "row": "http.HTTP_429",
+        "reason": "request credit rate exceeded the allowed_credit(300 credits/s), and the query server is suspended for 5 s. To obtain higher request quotas and a more stable service, it is recommended to authenticate with an API Key. Please refer to the documentation: https://developers.tron.network/reference/select-network#how-to-get-an-api-key",
+        "mayHaveLanded": "possible",
+        "nextStep": "wait_and_retry"
+      }
+    },
+    {
+      "name": "TronGrid: 429 body with a key",
+      "origin": "documented",
+      "docs": "https://developers.tron.network/reference/rate-limits",
+      "input": {
+        "success": false,
+        "error": "The key exceeds the frequency limit",
+        "statusCode": 429
+      },
+      "expected": {
+        "row": "http.HTTP_429",
+        "reason": "The key exceeds the frequency limit",
+        "mayHaveLanded": "possible",
+        "nextStep": "wait_and_retry"
+      }
+    },
+    {
+      "name": "TronGrid: wrong key",
+      "origin": "documented",
+      "docs": "https://docs.tronergy.io/docs/guides/tron-errors",
+      "input": {
+        "Error": "ApiKey not exists"
+      },
+      "expected": {
+        "row": "http.HTTP_401",
+        "reason": "ApiKey not exists",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "node: own request limit",
+      "origin": "constructed",
+      "input": {
+        "Error": "lack of computing resources"
+      },
+      "expected": {
+        "row": "http.LACK_OF_COMPUTING_RESOURCES",
+        "reason": "lack of computing resources",
+        "mayHaveLanded": "no",
+        "nextStep": "wait_and_retry"
+      }
+    },
+    {
+      "name": "node: own request limit, older text",
+      "origin": "constructed",
+      "input": {
+        "Error": "class java.lang.IllegalAccessException : lack of computing resources"
+      },
+      "expected": {
+        "row": "http.LACK_OF_COMPUTING_RESOURCES",
+        "reason": "class java.lang.IllegalAccessException : lack of computing resources",
+        "mayHaveLanded": "no",
+        "nextStep": "wait_and_retry"
+      }
+    },
+    {
+      "name": "broadcast: accepted",
+      "origin": "constructed",
+      "input": {
+        "result": true,
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": {
+        "row": "broadcast.SUCCESS",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast shape: result true with a REVERT message is a failure",
+      "origin": "constructed",
+      "input": {
+        "result": true,
+        "message": "524556455254206f70636f6465206578656375746564"
+      },
+      "expected": {
+        "row": "vm.REVERT.no_data",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: SIGERROR, Validate signature error: 0000000000000000000000000000000000",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "SIGERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "56616c6964617465207369676e6174757265206572726f723a2030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030206973207369676e656420627920544e55433951623172527053354362574c6d4e4d7858426a79466f7964586a57465220627574206974206973206e6f7420636f6e7461696e6564206f66207065726d697373696f6e2e"
+      },
+      "expected": {
+        "row": "broadcast.SIGERROR.not_in_permission",
+        "reason": "Validate signature error: 0000000000000000000000000000000000000000000000000000000000000000 is signed by TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR but it is not contained of permission.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: SIGERROR, Validate signature error: miss sig or contract",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "SIGERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "56616c6964617465207369676e6174757265206572726f723a206d69737320736967206f7220636f6e7472616374"
+      },
+      "expected": {
+        "row": "broadcast.SIGERROR.missing",
+        "reason": "Validate signature error: miss sig or contract",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: SIGERROR, Validate signature error: Signature size is 10",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "SIGERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "56616c6964617465207369676e6174757265206572726f723a205369676e61747572652073697a65206973203130"
+      },
+      "expected": {
+        "row": "broadcast.SIGERROR.size",
+        "reason": "Validate signature error: Signature size is 10",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: SIGERROR, Validate signature error: sig error",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "SIGERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "56616c6964617465207369676e6174757265206572726f723a20736967206572726f72"
+      },
+      "expected": {
+        "row": "broadcast.SIGERROR",
+        "reason": "Validate signature error: sig error",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_VALIDATE_ERROR, Contract validate error : account [TNUC9Qb1rRpS5CbWLmNMxXBjy",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_VALIDATE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742076616c6964617465206572726f72203a206163636f756e74205b544e55433951623172527053354362574c6d4e4d7858426a79466f7964586a5746525d20646f6573206e6f74206578697374"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.sender_missing",
+        "reason": "Contract validate error : account [TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR] does not exist",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_VALIDATE_ERROR, Contract validate error : Validate TransferContract error, b",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_VALIDATE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742076616c6964617465206572726f72203a2056616c6964617465205472616e73666572436f6e7472616374206572726f722c2062616c616e6365206973206e6f742073756666696369656e742e"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.trx_balance",
+        "reason": "Contract validate error : Validate TransferContract error, balance is not sufficient.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_VALIDATE_ERROR, Contract validate error : Amount must be greater than 0.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_VALIDATE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742076616c6964617465206572726f72203a20416d6f756e74206d7573742062652067726561746572207468616e20302e"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.zero_amount",
+        "reason": "Contract validate error : Amount must be greater than 0.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_VALIDATE_ERROR, Contract validate error : No contract or not a smart contrac",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_VALIDATE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742076616c6964617465206572726f72203a204e6f20636f6e7472616374206f72206e6f74206120736d61727420636f6e7472616374"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.no_contract",
+        "reason": "Contract validate error : No contract or not a smart contract",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: thrown by tronweb triggerSmartContract, seen on mainnet",
+      "origin": "recorded",
+      "node": "https://tron-rpc.publicnode.com",
+      "path": "/wallet/triggersmartcontract",
+      "date": "2026-12-24",
+      "input": "No contract or not a valid smart contract",
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.no_contract",
+        "reason": "No contract or not a valid smart contract",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_VALIDATE_ERROR, Contract validate error : feeLimit must be >= 0 and <= 15000",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_VALIDATE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742076616c6964617465206572726f72203a206665654c696d6974206d757374206265203e3d203020616e64203c3d203135303030303030303030"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.fee_limit",
+        "reason": "Contract validate error : feeLimit must be >= 0 and <= 15000000000",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_VALIDATE_ERROR, Contract validate error : this node does not support constan",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_VALIDATE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742076616c6964617465206572726f72203a2074686973206e6f646520646f6573206e6f7420737570706f727420636f6e7374616e74"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.no_constant",
+        "reason": "Contract validate error : this node does not support constant",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_VALIDATE_ERROR, Contract validate error : callValue must be >= 0",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_VALIDATE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742076616c6964617465206572726f72203a2063616c6c56616c7565206d757374206265203e3d2030"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR",
+        "reason": "Contract validate error : callValue must be >= 0",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: CONTRACT_EXE_ERROR, Contract execute error : null",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "CONTRACT_EXE_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "436f6e74726163742065786563757465206572726f72203a206e756c6c"
+      },
+      "expected": {
+        "row": "broadcast.CONTRACT_EXE_ERROR",
+        "reason": "Contract execute error : null",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: BANDWITH_ERROR, Account resource insufficient error.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "BANDWITH_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "4163636f756e74207265736f7572636520696e73756666696369656e74206572726f722e"
+      },
+      "expected": {
+        "row": "broadcast.BANDWITH_ERROR",
+        "reason": "Account resource insufficient error.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: BANDWITH_ERROR, Account resource insufficient error. as plain text",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "BANDWITH_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "Account resource insufficient error."
+      },
+      "expected": {
+        "row": "broadcast.BANDWITH_ERROR",
+        "reason": "Account resource insufficient error.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: DUP_TRANSACTION_ERROR, Transaction already exists.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "DUP_TRANSACTION_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "5472616e73616374696f6e20616c7265616479206578697374732e"
+      },
+      "expected": {
+        "row": "broadcast.DUP_TRANSACTION_ERROR.cache",
+        "reason": "Transaction already exists.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: DUP_TRANSACTION_ERROR, Dup transaction.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "DUP_TRANSACTION_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "447570207472616e73616374696f6e2e"
+      },
+      "expected": {
+        "row": "broadcast.DUP_TRANSACTION_ERROR.processed",
+        "reason": "Dup transaction.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: DUP_TRANSACTION_ERROR, no message",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "DUP_TRANSACTION_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": {
+        "row": "broadcast.DUP_TRANSACTION_ERROR",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: TAPOS_ERROR, Tapos check error.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "TAPOS_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "5461706f7320636865636b206572726f722e"
+      },
+      "expected": {
+        "row": "broadcast.TAPOS_ERROR",
+        "reason": "Tapos check error.",
+        "mayHaveLanded": "no",
+        "nextStep": "rebuild"
+      }
+    },
+    {
+      "name": "broadcast: TOO_BIG_TRANSACTION_ERROR, Too big transaction, TxId 0000000000000000000000000000000000",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "TOO_BIG_TRANSACTION_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "546f6f20626967207472616e73616374696f6e2c205478496420303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030302c207468652073697a65206973203630303030302062797465732c206d6178547853697a6520353132303030"
+      },
+      "expected": {
+        "row": "broadcast.TOO_BIG_TRANSACTION_ERROR",
+        "reason": "Too big transaction, TxId 0000000000000000000000000000000000000000000000000000000000000000, the size is 600000 bytes, maxTxSize 512000",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "broadcast: TRANSACTION_EXPIRATION_ERROR, Transaction expired",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "TRANSACTION_EXPIRATION_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "5472616e73616374696f6e2065787069726564"
+      },
+      "expected": {
+        "row": "broadcast.TRANSACTION_EXPIRATION_ERROR",
+        "reason": "Transaction expired",
+        "mayHaveLanded": "no",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: SERVER_BUSY, Server busy.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "SERVER_BUSY",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "53657276657220627573792e"
+      },
+      "expected": {
+        "row": "broadcast.SERVER_BUSY.pending",
+        "reason": "Server busy.",
+        "mayHaveLanded": "no",
+        "nextStep": "resend_same_bytes"
+      }
+    },
+    {
+      "name": "broadcast: SERVER_BUSY, Transaction was rejected locally.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "SERVER_BUSY",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "5472616e73616374696f6e207761732072656a6563746564206c6f63616c6c792e"
+      },
+      "expected": {
+        "row": "broadcast.SERVER_BUSY.rejected",
+        "reason": "Transaction was rejected locally.",
+        "mayHaveLanded": "no",
+        "nextStep": "resend_same_bytes"
+      }
+    },
+    {
+      "name": "broadcast: SERVER_BUSY, no message",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "SERVER_BUSY",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": {
+        "row": "broadcast.SERVER_BUSY",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: NO_CONNECTION, No connection.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "NO_CONNECTION",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "4e6f20636f6e6e656374696f6e2e"
+      },
+      "expected": {
+        "row": "broadcast.NO_CONNECTION",
+        "reason": "No connection.",
+        "mayHaveLanded": "no",
+        "nextStep": "resend_same_bytes"
+      }
+    },
+    {
+      "name": "broadcast: NOT_ENOUGH_EFFECTIVE_CONNECTION, Effective connection:0 lt minEffectiveConnection:1",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "NOT_ENOUGH_EFFECTIVE_CONNECTION",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "45666665637469766520636f6e6e656374696f6e3a30206c74206d696e456666656374697665436f6e6e656374696f6e3a31"
+      },
+      "expected": {
+        "row": "broadcast.NOT_ENOUGH_EFFECTIVE_CONNECTION.before_push",
+        "reason": "Effective connection:0 lt minEffectiveConnection:1",
+        "mayHaveLanded": "no",
+        "nextStep": "resend_same_bytes"
+      }
+    },
+    {
+      "name": "broadcast: NOT_ENOUGH_EFFECTIVE_CONNECTION, P2P broadcast failed.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "NOT_ENOUGH_EFFECTIVE_CONNECTION",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "5032502062726f616463617374206661696c65642e"
+      },
+      "expected": {
+        "row": "broadcast.NOT_ENOUGH_EFFECTIVE_CONNECTION.after_push",
+        "reason": "P2P broadcast failed.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: NOT_ENOUGH_EFFECTIVE_CONNECTION, no message",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "NOT_ENOUGH_EFFECTIVE_CONNECTION",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": {
+        "row": "broadcast.NOT_ENOUGH_EFFECTIVE_CONNECTION",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: BLOCK_UNSOLIDIFIED, Block unsolidified.",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "BLOCK_UNSOLIDIFIED",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "426c6f636b20756e736f6c696469666965642e"
+      },
+      "expected": {
+        "row": "broadcast.BLOCK_UNSOLIDIFIED",
+        "reason": "Block unsolidified.",
+        "mayHaveLanded": "no",
+        "nextStep": "wait_and_retry"
+      }
+    },
+    {
+      "name": "broadcast: OTHER_ERROR, Error: null",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "OTHER_ERROR",
+        "txid": "0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "4572726f723a206e756c6c"
+      },
+      "expected": {
+        "row": "broadcast.OTHER_ERROR",
+        "reason": "Error: null",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "broadcast: a code that a newer node may add",
+      "origin": "constructed",
+      "input": {
+        "result": false,
+        "code": "BRAND_NEW_ERROR",
+        "message": "Something new."
+      },
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "BRAND_NEW_ERROR: Something new.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "gRPC call: unexpected error",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "code": "OTHER_ERROR",
+          "message": "class java.lang.NullPointerException : null"
+        }
+      },
+      "expected": {
+        "row": "simulation.OTHER_ERROR",
+        "reason": "class java.lang.NullPointerException : null",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "gRPC call: out of time",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "code": "CONTRACT_EXE_ERROR",
+          "message": "636c617373206f72672e74726f6e2e636f72652e766d2e70726f6772616d2e50726f6772616d244f75744f6654696d65457863657074696f6e203a204350552074696d656f757420666f7220275353544f524527206f7065726174696f6e20657865637574696e67"
+        }
+      },
+      "expected": {
+        "row": "vm.OUT_OF_TIME",
+        "reason": "class org.tron.core.vm.program.Program$OutOfTimeException : CPU timeout for 'SSTORE' operation executing",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "estimateenergy: the call reverts",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "code": "CONTRACT_EXE_ERROR",
+          "message": "REVERT opcode executed"
+        }
+      },
+      "expected": {
+        "row": "vm.REVERT.no_data",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "call: result true with a message that is not in the table",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "result": true,
+          "message": "536f6d657468696e67206e65772e"
+        },
+        "constant_result": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Something new.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "info: ILLEGAL_OPERATION",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "ILLEGAL_OPERATION"
+        },
+        "result": "FAILED",
+        "resMessage": "496e76616c6964206f7065726174696f6e20636f64653a206f70436f64655b66655d3b",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.ILLEGAL_OPERATION",
+        "reason": "Invalid operation code: opCode[fe];",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: ILLEGAL_OPERATION",
+      "origin": "constructed",
+      "input": "Invalid operation code: opCode[fe];",
+      "expected": {
+        "row": "vm.ILLEGAL_OPERATION",
+        "reason": "Invalid operation code: opCode[fe];",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: INVALID_CODE",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "INVALID_CODE"
+        },
+        "result": "FAILED",
+        "resMessage": "696e76616c696420636f64653a206d757374206e6f7420626567696e20776974682030786566",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.INVALID_CODE",
+        "reason": "invalid code: must not begin with 0xef",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: INVALID_CODE",
+      "origin": "constructed",
+      "input": "invalid code: must not begin with 0xef",
+      "expected": {
+        "row": "vm.INVALID_CODE",
+        "reason": "invalid code: must not begin with 0xef",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: BAD_JUMP_DESTINATION",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "BAD_JUMP_DESTINATION"
+        },
+        "result": "FAILED",
+        "resMessage": "4f7065726174696f6e20776974682070632069736e277420274a554d5044455354273a2050435b375d3b",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.BAD_JUMP_DESTINATION",
+        "reason": "Operation with pc isn't 'JUMPDEST': PC[7];",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: BAD_JUMP_DESTINATION",
+      "origin": "constructed",
+      "input": "Operation with pc isn't 'JUMPDEST': PC[7];",
+      "expected": {
+        "row": "vm.BAD_JUMP_DESTINATION",
+        "reason": "Operation with pc isn't 'JUMPDEST': PC[7];",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: OUT_OF_TIME",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "OUT_OF_TIME"
+        },
+        "result": "FAILED",
+        "resMessage": "4350552074696d656f757420666f722027534c4f414427206f7065726174696f6e20657865637574696e67",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.OUT_OF_TIME",
+        "reason": "CPU timeout for 'SLOAD' operation executing",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: OUT_OF_TIME",
+      "origin": "constructed",
+      "input": "CPU timeout for 'SLOAD' operation executing",
+      "expected": {
+        "row": "vm.OUT_OF_TIME",
+        "reason": "CPU timeout for 'SLOAD' operation executing",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: OUT_OF_MEMORY",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "OUT_OF_MEMORY"
+        },
+        "result": "FAILED",
+        "resMessage": "4f7574206f66204d656d6f7279207768656e20274d53544f524527206f7065726174696f6e20657865637574696e67",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.OUT_OF_MEMORY",
+        "reason": "Out of Memory when 'MSTORE' operation executing",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: OUT_OF_MEMORY",
+      "origin": "constructed",
+      "input": "Out of Memory when 'MSTORE' operation executing",
+      "expected": {
+        "row": "vm.OUT_OF_MEMORY",
+        "reason": "Out of Memory when 'MSTORE' operation executing",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: STACK_TOO_SMALL",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "STACK_TOO_SMALL"
+        },
+        "result": "FAILED",
+        "resMessage": "457870656374656420737461636b2073697a652032206275742061637475616c20313b",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.STACK_TOO_SMALL",
+        "reason": "Expected stack size 2 but actual 1;",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: STACK_TOO_SMALL",
+      "origin": "constructed",
+      "input": "Expected stack size 2 but actual 1;",
+      "expected": {
+        "row": "vm.STACK_TOO_SMALL",
+        "reason": "Expected stack size 2 but actual 1;",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: STACK_TOO_LARGE",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "STACK_TOO_LARGE"
+        },
+        "result": "FAILED",
+        "resMessage": "45787065637465643a206f766572666c6f77203130323420656c656d656e747320737461636b206c696d6974",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.STACK_TOO_LARGE",
+        "reason": "Expected: overflow 1024 elements stack limit",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: STACK_TOO_LARGE",
+      "origin": "constructed",
+      "input": "Expected: overflow 1024 elements stack limit",
+      "expected": {
+        "row": "vm.STACK_TOO_LARGE",
+        "reason": "Expected: overflow 1024 elements stack limit",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: JVM_STACK_OVER_FLOW",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "JVM_STACK_OVER_FLOW"
+        },
+        "result": "FAILED",
+        "resMessage": "537461636b4f766572666c6f774572726f723a20206578636565642064656661756c74204a564d20737461636b2073697a6521",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.JVM_STACK_OVER_FLOW",
+        "reason": "StackOverflowError:  exceed default JVM stack size!",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: JVM_STACK_OVER_FLOW",
+      "origin": "constructed",
+      "input": "StackOverflowError:  exceed default JVM stack size!",
+      "expected": {
+        "row": "vm.JVM_STACK_OVER_FLOW",
+        "reason": "StackOverflowError:  exceed default JVM stack size!",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: TRANSFER_FAILED",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "TRANSFER_FAILED"
+        },
+        "result": "FAILED",
+        "resMessage": "7472616e7366657220747278206661696c65643a2056616c696461746520496e7465726e616c5472616e73666572206572726f722c2062616c616e6365206973206e6f742073756666696369656e742e",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.TRANSFER_FAILED",
+        "reason": "transfer trx failed: Validate InternalTransfer error, balance is not sufficient.",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: TRANSFER_FAILED",
+      "origin": "constructed",
+      "input": "transfer trx failed: Validate InternalTransfer error, balance is not sufficient.",
+      "expected": {
+        "row": "vm.TRANSFER_FAILED",
+        "reason": "transfer trx failed: Validate InternalTransfer error, balance is not sufficient.",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: PRECOMPILED_CONTRACT",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "PRECOMPILED_CONTRACT"
+        },
+        "result": "FAILED",
+        "resMessage": "736f6d65206d657373616765",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.PRECOMPILED_CONTRACT",
+        "reason": "some message",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: STACK_OVERFLOW",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "STACK_OVERFLOW"
+        },
+        "result": "FAILED",
+        "resMessage": "736f6d65206d657373616765",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.STACK_OVERFLOW",
+        "reason": "some message",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: OUT_OF_ENERGY",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "OUT_OF_ENERGY"
+        },
+        "result": "FAILED",
+        "resMessage": "4e6f7420656e6f75676820656e6572677920666f7220275353544f524527206f7065726174696f6e20657865637574696e673a20637572496e766f6b65456e657267794c696d69745b315d2c206375724f70456e657267795b325d2c2075736564456e657267795b305d",
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "reason": "Not enough energy for 'SSTORE' operation executing: curInvokeEnergyLimit[1], curOpEnergy[2], usedEnergy[0]",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: OUT_OF_ENERGY",
+      "origin": "constructed",
+      "input": "Not enough energy for 'SSTORE' operation executing: curInvokeEnergyLimit[1], curOpEnergy[2], usedEnergy[0]",
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "reason": "Not enough energy for 'SSTORE' operation executing: curInvokeEnergyLimit[1], curOpEnergy[2], usedEnergy[0]",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: UNKNOWN of the network itself",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "blockNumber": 1,
+        "receipt": {
+          "result": "UNKNOWN"
+        },
+        "result": "FAILED",
+        "resMessage": "556e6b6e6f776e20457863657074696f6e"
+      },
+      "expected": {
+        "row": "vm.UNKNOWN",
+        "reason": "Unknown Exception",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: without a block number",
+      "origin": "constructed",
+      "input": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "receipt": {
+          "result": "REVERT"
+        },
+        "contractResult": [
+          ""
+        ]
+      },
+      "expected": {
+        "row": "vm.REVERT.empty",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "text: thrown by tronweb after it dropped the revert data",
+      "origin": "constructed",
+      "input": "REVERT opcode executed",
+      "expected": {
+        "row": "vm.REVERT.no_data",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: thrown by tronpy with the reason",
+      "origin": "constructed",
+      "input": "REVERT opcode executed: UniswapV2Library: INSUFFICIENT_INPUT_AMOUNT",
+      "expected": {
+        "row": "vm.REVERT.error_string",
+        "reason": "UniswapV2Library: INSUFFICIENT_INPUT_AMOUNT",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: bare code",
+      "origin": "constructed",
+      "input": "SIGERROR",
+      "expected": {
+        "row": "broadcast.SIGERROR",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: code inside a log line",
+      "origin": "constructed",
+      "input": "2026-12-24 broadcast failed code=TAPOS_ERROR retry=0",
+      "expected": {
+        "row": "broadcast.TAPOS_ERROR",
+        "reason": "2026-12-24 broadcast failed code=TAPOS_ERROR retry=0",
+        "mayHaveLanded": "no",
+        "nextStep": "rebuild"
+      }
+    },
+    {
+      "name": "text: two codes are not clear",
+      "origin": "constructed",
+      "input": "SIGERROR or TAPOS_ERROR",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "SIGERROR or TAPOS_ERROR",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "text: common words are not taken for a TRON code",
+      "origin": "constructed",
+      "input": "CUDA OUT_OF_MEMORY on device 0",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "CUDA OUT_OF_MEMORY on device 0",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "text: common sentence inside another text is not taken for a TRON message",
+      "origin": "constructed",
+      "input": "Upstream says: Server busy. Try later",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Upstream says: Server busy. Try later",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "text: the word UNKNOWN",
+      "origin": "constructed",
+      "input": "UNKNOWN",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "text: spelling with two d is not a TRON code",
+      "origin": "constructed",
+      "input": "BANDWIDTH_ERROR",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "BANDWIDTH_ERROR",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "hex: message",
+      "origin": "constructed",
+      "input": "4163636f756e74207265736f7572636520696e73756666696369656e74206572726f722e",
+      "expected": {
+        "row": "broadcast.BANDWITH_ERROR",
+        "reason": "Account resource insufficient error.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "hex: revert data",
+      "origin": "constructed",
+      "input": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000565468697320726561736f6e206973206c6f6e676572207468616e207468697274792d74776f2062797465732c20736f2061206465636f6465722074686174207265616473206f6e6520776f726420637574732069742e00000000000000000000",
+      "expected": {
+        "row": "vm.REVERT.error_string",
+        "reason": "This reason is longer than thirty-two bytes, so a decoder that reads one word cuts it.",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "hex: selector of a custom error",
+      "origin": "constructed",
+      "input": "675cae38",
+      "expected": {
+        "row": "vm.REVERT.custom",
+        "reason": "custom error 675cae38",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "hex: custom error with ABI",
+      "origin": "constructed",
+      "input": "0xcf47918100000000000000000000000000000000000000000000000000000000000000058000000000000000000000000000000000000000000000000000000000000000",
+      "abi": [
+        {
+          "type": "error",
+          "name": "InsufficientBalance",
+          "inputs": [
+            {
+              "name": "available",
+              "type": "uint256"
+            },
+            {
+              "name": "required",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "type": "function",
+          "name": "transfer",
+          "inputs": [
+            {
+              "name": "to",
+              "type": "address"
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Everything",
+          "inputs": [
+            {
+              "name": "who",
+              "type": "address"
+            },
+            {
+              "name": "delta",
+              "type": "int256"
+            },
+            {
+              "name": "ok",
+              "type": "bool"
+            },
+            {
+              "name": "tag",
+              "type": "bytes4"
+            },
+            {
+              "name": "raw",
+              "type": "bytes"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "list",
+              "type": "uint8[]"
+            },
+            {
+              "name": "grid",
+              "type": "uint16[2][]"
+            },
+            {
+              "name": "names",
+              "type": "string[2]"
+            },
+            {
+              "name": "order",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "id",
+                  "type": "uint256"
+                },
+                {
+                  "name": "memo",
+                  "type": "string"
+                },
+                {
+                  "name": "legs",
+                  "type": "tuple[]",
+                  "components": [
+                    {
+                      "name": "a",
+                      "type": "address"
+                    },
+                    {
+                      "name": "b",
+                      "type": "uint128"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Paused",
+          "inputs": []
+        }
+      ],
+      "expected": {
+        "row": "vm.REVERT.custom",
+        "reason": "InsufficientBalance(5, 57896044618658097711785492504343953926634992332820282019728792003956564819968)",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "hex: a txID is not an error",
+      "origin": "constructed",
+      "input": "abababababababababababababababababababababababababababababababab",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "abababababababababababababababababababababababababababababababab",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "hex: a number is not an error",
+      "origin": "constructed",
+      "input": "89149395",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "89149395",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "HTTP: axios error",
+      "origin": "constructed",
+      "input": {
+        "message": "Request failed with status code 429",
+        "response": {
+          "status": 429,
+          "data": {
+            "Error": "request credit rate exceeded the allowed_credit(300 credits/s), and the query server is suspended for 5 s. To obtain higher request quotas and a more stable service, it is recommended to authenticate with an API Key. Please refer to the documentation: https://developers.tron.network/reference/select-network#how-to-get-an-api-key"
+          }
+        }
+      },
+      "expected": {
+        "row": "http.HTTP_429",
+        "reason": "request credit rate exceeded the allowed_credit(300 credits/s), and the query server is suspended for 5 s. To obtain higher request quotas and a more stable service, it is recommended to authenticate with an API Key. Please refer to the documentation: https://developers.tron.network/reference/select-network#how-to-get-an-api-key",
+        "mayHaveLanded": "possible",
+        "nextStep": "wait_and_retry"
+      }
+    },
+    {
+      "name": "HTTP: 403 with an HTML body",
+      "origin": "constructed",
+      "input": {
+        "message": "Request failed with status code 403",
+        "response": {
+          "status": 403,
+          "data": "<html>Forbidden</html>"
+        }
+      },
+      "expected": {
+        "row": "http.HTTP_403",
+        "reason": "<html>Forbidden</html>",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "HTTP: 503",
+      "origin": "constructed",
+      "input": {
+        "status": 503,
+        "message": "upstream connect error"
+      },
+      "expected": {
+        "row": "http.HTTP_503",
+        "reason": "upstream connect error",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "HTTP: text of axios",
+      "origin": "constructed",
+      "input": "Request failed with status code 503",
+      "expected": {
+        "row": "http.HTTP_503",
+        "reason": "Request failed with status code 503",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "HTTP: text of Python urllib",
+      "origin": "constructed",
+      "input": "HTTP Error 403: Forbidden",
+      "expected": {
+        "row": "http.HTTP_403",
+        "reason": "HTTP Error 403: Forbidden",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "HTTP: a node error inside an HTTP error wins",
+      "origin": "constructed",
+      "input": {
+        "response": {
+          "status": 503,
+          "data": {
+            "result": false,
+            "code": "SERVER_BUSY",
+            "message": "53657276657220627573792e"
+          }
+        }
+      },
+      "expected": {
+        "row": "broadcast.SERVER_BUSY.pending",
+        "reason": "Server busy.",
+        "mayHaveLanded": "no",
+        "nextStep": "resend_same_bytes"
+      }
+    },
+    {
+      "name": "getapprovedlist: SUCCESS",
+      "origin": "constructed",
+      "input": {
+        "approved_list": [],
+        "result": {
+          "code": "SUCCESS"
+        }
+      },
+      "expected": {
+        "row": "sign_weight.SUCCESS",
+        "mayHaveLanded": "no",
+        "nextStep": "none"
+      }
+    },
+    {
+      "name": "getapprovedlist: SIGNATURE_FORMAT_ERROR",
+      "origin": "constructed",
+      "input": {
+        "approved_list": [],
+        "result": {
+          "code": "SIGNATURE_FORMAT_ERROR",
+          "message": "Signature size is 10"
+        }
+      },
+      "expected": {
+        "row": "sign_weight.SIGNATURE_FORMAT_ERROR",
+        "reason": "Signature size is 10",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "getapprovedlist: OTHER_ERROR",
+      "origin": "constructed",
+      "input": {
+        "approved_list": [],
+        "result": {
+          "code": "OTHER_ERROR",
+          "message": "too many signatures"
+        }
+      },
+      "expected": {
+        "row": "sign_weight.OTHER_ERROR",
+        "reason": "too many signatures",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "getsignweight: ENOUGH_PERMISSION",
+      "origin": "constructed",
+      "input": {
+        "permission": {},
+        "current_weight": 1,
+        "result": {
+          "code": "ENOUGH_PERMISSION"
+        }
+      },
+      "expected": {
+        "row": "sign_weight.ENOUGH_PERMISSION",
+        "mayHaveLanded": "no",
+        "nextStep": "none"
+      }
+    },
+    {
+      "name": "getsignweight: PERMISSION_ERROR",
+      "origin": "constructed",
+      "input": {
+        "permission": {},
+        "current_weight": 1,
+        "result": {
+          "code": "PERMISSION_ERROR",
+          "message": "Permission denied!"
+        }
+      },
+      "expected": {
+        "row": "sign_weight.PERMISSION_ERROR",
+        "reason": "Permission denied!",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "text: DEFAULT",
+      "origin": "constructed",
+      "input": "DEFAULT",
+      "expected": {
+        "row": "vm.DEFAULT",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "call: Solidity panic",
+      "origin": "constructed",
+      "input": {
+        "result": {
+          "result": true,
+          "message": "524556455254206f70636f6465206578656375746564"
+        },
+        "constant_result": [
+          "4e487b710000000000000000000000000000000000000000000000000000000000000011"
+        ]
+      },
+      "expected": {
+        "row": "vm.REVERT.panic",
+        "reason": "Panic(0x11): arithmetic overflow or underflow",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "info: revert data that is cut",
+      "origin": "constructed",
+      "input": {
+        "blockNumber": 1,
+        "receipt": {
+          "result": "REVERT"
+        },
+        "contractResult": [
+          "08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000"
+        ]
+      },
+      "expected": {
+        "row": "vm.REVERT.unknown",
+        "mayHaveLanded": "yes",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "unknown: null",
+      "origin": "constructed",
+      "input": null,
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "unknown: empty text",
+      "origin": "constructed",
+      "input": "",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "unknown: number",
+      "origin": "constructed",
+      "input": 42,
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "unknown: empty object",
+      "origin": "constructed",
+      "input": {},
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "unknown: empty list",
+      "origin": "constructed",
+      "input": [],
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "unknown: result false only",
+      "origin": "constructed",
+      "input": {
+        "result": false
+      },
+      "expected": {
+        "row": "other.UNKNOWN",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "unknown: timeout",
+      "origin": "constructed",
+      "input": "timeout of 30000ms exceeded",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "timeout of 30000ms exceeded",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    }
+  ],
+  "decode": [
+    {
+      "name": "empty",
+      "input": "",
+      "expected": {
+        "kind": "empty"
+      }
+    },
+    {
+      "name": "0x",
+      "input": "0x",
+      "expected": {
+        "kind": "empty"
+      }
+    },
+    {
+      "name": "not hex",
+      "input": "hello",
+      "expected": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "name": "odd length",
+      "input": "0x123",
+      "expected": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "name": "under 4 bytes",
+      "input": "0x1234",
+      "expected": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "name": "Error(string) longer than 32 bytes",
+      "input": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000565468697320726561736f6e206973206c6f6e676572207468616e207468697274792d74776f2062797465732c20736f2061206465636f6465722074686174207265616473206f6e6520776f726420637574732069742e00000000000000000000",
+      "expected": {
+        "kind": "error_string",
+        "reason": "This reason is longer than thirty-two bytes, so a decoder that reads one word cuts it.",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Error(string) with UTF-8",
+      "input": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000028e4bd99e9a29de4b88de8b6b320e280932073616c646f20696e737566696369656e746520f09f92a5000000000000000000000000000000000000000000000000",
+      "expected": {
+        "kind": "error_string",
+        "reason": "余额不足 – saldo insuficiente 💥",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Error(string) that is empty",
+      "input": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000",
+      "expected": {
+        "kind": "error_string",
+        "reason": "",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Error(string) cut in the text",
+      "input": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000565468697320726561736f6e206973206c6f6e676572207468616e2074686972",
+      "expected": {
+        "kind": "unknown",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Error(string) without data",
+      "input": "08c379a0",
+      "expected": {
+        "kind": "unknown",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Error(string) with a length of 2^256-1",
+      "input": "08c379a00000000000000000000000000000000000000000000000000000000000000020ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": {
+        "kind": "unknown",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Error(string) with an offset of 2^255",
+      "input": "08c379a080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "expected": {
+        "kind": "unknown",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Error(string) with bytes that are not UTF-8",
+      "input": "08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000461ff62c300000000000000000000000000000000000000000000000000000000",
+      "expected": {
+        "kind": "error_string",
+        "reason": "a�b�",
+        "selector": "08c379a0"
+      }
+    },
+    {
+      "name": "Panic 0x00",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000000",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x00): compiler panic",
+        "selector": "4e487b71",
+        "args": [
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x01",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000001",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x01): assert failed",
+        "selector": "4e487b71",
+        "args": [
+          "1"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x11",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000011",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x11): arithmetic overflow or underflow",
+        "selector": "4e487b71",
+        "args": [
+          "17"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x12",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000012",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x12): division or modulo by zero",
+        "selector": "4e487b71",
+        "args": [
+          "18"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x21",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000021",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x21): value too big or negative for an enum",
+        "selector": "4e487b71",
+        "args": [
+          "33"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x22",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000022",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x22): storage byte array encoded wrongly",
+        "selector": "4e487b71",
+        "args": [
+          "34"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x31",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000031",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x31): pop on an empty array",
+        "selector": "4e487b71",
+        "args": [
+          "49"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x32",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000032",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x32): array index out of bounds",
+        "selector": "4e487b71",
+        "args": [
+          "50"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x41",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000041",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x41): too much memory allocated or array too large",
+        "selector": "4e487b71",
+        "args": [
+          "65"
+        ]
+      }
+    },
+    {
+      "name": "Panic 0x51",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000051",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x51): call to a zero function pointer",
+        "selector": "4e487b71",
+        "args": [
+          "81"
+        ]
+      }
+    },
+    {
+      "name": "Panic with an unknown code",
+      "input": "4e487b710000000000000000000000000000000000000000000000000000000000000099",
+      "expected": {
+        "kind": "panic",
+        "reason": "Panic(0x99)",
+        "selector": "4e487b71",
+        "args": [
+          "153"
+        ]
+      }
+    },
+    {
+      "name": "Panic that is cut",
+      "input": "4e487b7100",
+      "expected": {
+        "kind": "unknown",
+        "selector": "4e487b71"
+      }
+    },
+    {
+      "name": "custom error without ABI",
+      "input": "675cae38",
+      "expected": {
+        "kind": "custom",
+        "selector": "675cae38"
+      }
+    },
+    {
+      "name": "custom error without parameters",
+      "input": "0x9e87fac8",
+      "abi": [
+        {
+          "type": "error",
+          "name": "InsufficientBalance",
+          "inputs": [
+            {
+              "name": "available",
+              "type": "uint256"
+            },
+            {
+              "name": "required",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "type": "function",
+          "name": "transfer",
+          "inputs": [
+            {
+              "name": "to",
+              "type": "address"
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Everything",
+          "inputs": [
+            {
+              "name": "who",
+              "type": "address"
+            },
+            {
+              "name": "delta",
+              "type": "int256"
+            },
+            {
+              "name": "ok",
+              "type": "bool"
+            },
+            {
+              "name": "tag",
+              "type": "bytes4"
+            },
+            {
+              "name": "raw",
+              "type": "bytes"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "list",
+              "type": "uint8[]"
+            },
+            {
+              "name": "grid",
+              "type": "uint16[2][]"
+            },
+            {
+              "name": "names",
+              "type": "string[2]"
+            },
+            {
+              "name": "order",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "id",
+                  "type": "uint256"
+                },
+                {
+                  "name": "memo",
+                  "type": "string"
+                },
+                {
+                  "name": "legs",
+                  "type": "tuple[]",
+                  "components": [
+                    {
+                      "name": "a",
+                      "type": "address"
+                    },
+                    {
+                      "name": "b",
+                      "type": "uint128"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Paused",
+          "inputs": []
+        }
+      ],
+      "expected": {
+        "kind": "custom",
+        "reason": "Paused()",
+        "selector": "9e87fac8",
+        "args": []
+      }
+    },
+    {
+      "name": "custom error with every type",
+      "input": "0x675a8b44000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c18ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd60000000000000000000000000000000000000000000000000000000000000001deadbeef000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000024000000000000000000000000000000000000000000000000000000000000002e000000000000000000000000000000000000000000000000000000000000003a000000000000000000000000000000000000000000000000000000000000000020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f5a61c5bcc3b3c582c48720f09f9a8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000036f6e650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000374776f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000046d656d6f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000891cdb91d149f23b1a45d9c5ca78a88d0cb44c180000000000000000000000000000000000000000000000000000000000000009",
+      "abi": [
+        {
+          "type": "error",
+          "name": "InsufficientBalance",
+          "inputs": [
+            {
+              "name": "available",
+              "type": "uint256"
+            },
+            {
+              "name": "required",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "type": "function",
+          "name": "transfer",
+          "inputs": [
+            {
+              "name": "to",
+              "type": "address"
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Everything",
+          "inputs": [
+            {
+              "name": "who",
+              "type": "address"
+            },
+            {
+              "name": "delta",
+              "type": "int256"
+            },
+            {
+              "name": "ok",
+              "type": "bool"
+            },
+            {
+              "name": "tag",
+              "type": "bytes4"
+            },
+            {
+              "name": "raw",
+              "type": "bytes"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "list",
+              "type": "uint8[]"
+            },
+            {
+              "name": "grid",
+              "type": "uint16[2][]"
+            },
+            {
+              "name": "names",
+              "type": "string[2]"
+            },
+            {
+              "name": "order",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "id",
+                  "type": "uint256"
+                },
+                {
+                  "name": "memo",
+                  "type": "string"
+                },
+                {
+                  "name": "legs",
+                  "type": "tuple[]",
+                  "components": [
+                    {
+                      "name": "a",
+                      "type": "address"
+                    },
+                    {
+                      "name": "b",
+                      "type": "uint128"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Paused",
+          "inputs": []
+        }
+      ],
+      "expected": {
+        "kind": "custom",
+        "reason": "Everything(41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18, -42, true, 0xdeadbeef, 0x0102, Zażółć 🚀, [1, 2, 3], [[1, 2], [3, 4]], [one, two], [7, memo, [[41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18, 9]]])",
+        "selector": "675a8b44",
+        "args": [
+          "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+          "-42",
+          true,
+          "0xdeadbeef",
+          "0x0102",
+          "Zażółć 🚀",
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ],
+          [
+            "one",
+            "two"
+          ],
+          [
+            "7",
+            "memo",
+            [
+              [
+                "41891cdb91d149f23b1a45d9c5ca78a88d0cb44c18",
+                "9"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "custom error with cut values",
+      "input": "0xcf4791810000000000000000000000000000000000000000000000000000000000000005",
+      "abi": [
+        {
+          "type": "error",
+          "name": "InsufficientBalance",
+          "inputs": [
+            {
+              "name": "available",
+              "type": "uint256"
+            },
+            {
+              "name": "required",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "type": "function",
+          "name": "transfer",
+          "inputs": [
+            {
+              "name": "to",
+              "type": "address"
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Everything",
+          "inputs": [
+            {
+              "name": "who",
+              "type": "address"
+            },
+            {
+              "name": "delta",
+              "type": "int256"
+            },
+            {
+              "name": "ok",
+              "type": "bool"
+            },
+            {
+              "name": "tag",
+              "type": "bytes4"
+            },
+            {
+              "name": "raw",
+              "type": "bytes"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "list",
+              "type": "uint8[]"
+            },
+            {
+              "name": "grid",
+              "type": "uint16[2][]"
+            },
+            {
+              "name": "names",
+              "type": "string[2]"
+            },
+            {
+              "name": "order",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "id",
+                  "type": "uint256"
+                },
+                {
+                  "name": "memo",
+                  "type": "string"
+                },
+                {
+                  "name": "legs",
+                  "type": "tuple[]",
+                  "components": [
+                    {
+                      "name": "a",
+                      "type": "address"
+                    },
+                    {
+                      "name": "b",
+                      "type": "uint128"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "error",
+          "name": "Paused",
+          "inputs": []
+        }
+      ],
+      "expected": {
+        "kind": "custom",
+        "reason": "InsufficientBalance(uint256,uint256)",
+        "selector": "cf479181"
+      }
+    },
+    {
+      "name": "data that is not shaped like an error",
+      "input": "abababababababababababababababababababababababababababababababab",
+      "expected": {
+        "kind": "unknown",
+        "selector": "abababab"
+      }
+    }
+  ],
+  "selectors": {
+    "transfer(address,uint256)": "a9059cbb",
+    "InsufficientBalance(uint256,uint256)": "cf479181",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx()": "87a3a23f",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx()": "d295c248",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "5b7e0e47"
+  }
+}
