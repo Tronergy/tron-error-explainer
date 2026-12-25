@@ -194,3 +194,13 @@ def test_cli_with_a_hostile_reason():
 def test_cli_on_a_terminal_that_cannot_show_the_text():
     assert run_cli('{"code":"OTHER_ERROR","message":"\u4f59"}', "cp1252").startswith(r"OTHER_ERROR: \u4f59")
     assert run_cli(r'"\ud800 SIGERROR"', "utf-8").startswith(r"SIGERROR: \ud800 SIGERROR")
+
+
+def test_json_text_reaches_as_deep_as_the_object_that_it_holds():
+    value = {"error": {"Error": {"cause": {"Error": [["REVERT opcode executed"]]}}}, "message": {}}
+    assert explain_tron_error(value).code == "REVERT"
+    assert explain_tron_error(json.dumps(value)) == explain_tron_error(value)
+    nested = "REVERT opcode executed"
+    for _ in range(12):
+        nested = json.dumps(nested)
+    assert explain_tron_error(nested).code == "UNKNOWN"

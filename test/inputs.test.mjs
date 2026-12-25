@@ -99,6 +99,15 @@ test('property: JSON text and object mean the same', () => {
   }), { numRuns: 2000 })
 })
 
+test('JSON text reaches as deep as the object that it holds', () => {
+  const input = { error: { Error: { cause: { Error: [['REVERT opcode executed']] } } }, message: {} }
+  assert.equal(explainTronError(input).code, 'REVERT')
+  assert.deepEqual(explainTronError(JSON.stringify(input)), explainTronError(input))
+  let nested = 'REVERT opcode executed'
+  for (let level = 0; level < 12; level++) nested = JSON.stringify(nested)
+  assert.equal(explainTronError(nested).code, 'UNKNOWN')
+})
+
 test('property: only a block number proves that a transaction landed', () => {
   fc.assert(fc.property(reply, (input) => {
     if (explainTronError(input).mayHaveLanded === 'yes') assert.match(JSON.stringify(input), /"blockNumber"/)
