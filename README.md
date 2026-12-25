@@ -209,7 +209,7 @@ The JavaScript and the Python version read the same table and must give the same
 
 ## Who makes this
 
-Made by [Tronergy](https://docs.tronergy.io), a service that rents TRON energy. The library is not an official TRON or Tether project. It does not need us, does not call our servers and does not track you.
+Made by [Tronergy](https://tronergy.io), a service that rents TRON energy. The library is not an official TRON or Tether project. It does not need us, does not call our servers and does not track you.
 
 Does renting energy help with your error? It helps with `OUT_OF_ENERGY` when the cause is too little energy or TRX. It does not help when `fee_limit` is too low, and never with a revert.
 
