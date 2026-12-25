@@ -224,6 +224,13 @@ The JavaScript and the Python version read the same table and must give the same
 - [tviem](https://github.com/tronweb3/tviem), a TypeScript client for TRON that decodes reverts itself. If you use it, you need this library less.
 - [TRON error codes: cause and fix](https://docs.tronergy.io/docs/guides/tron-errors), our guide with more background
 
+## Related tools
+
+- [tron-usdt-fee](https://github.com/Tronergy/tron-usdt-fee): what one USDT transfer will cost, for Node.js, Python and Go
+- [tron-tx-verdict](https://github.com/Tronergy/tron-tx-verdict): is a sent transaction final, and is it safe to pay again
+- [tron-mock-node](https://github.com/Tronergy/tron-mock-node): a mock TRON node for tests of timeouts, lost and failed payments
+- [tron-permissions](https://github.com/Tronergy/tron-permissions): read, build and check multisig permissions
+
 ## Who makes this
 
 Made by [Tronergy](https://tronergy.io), a service that rents TRON energy. The library is not an official TRON or Tether project. It does not need us, does not call our servers and does not track you.
