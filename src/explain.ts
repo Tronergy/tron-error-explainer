@@ -126,7 +126,7 @@ class Explainer {
       } catch {
         parsed = undefined
       }
-      if (parsed !== undefined) return this.explain(parsed, depth + 1)
+      if (parsed !== undefined) return this.explain(parsed, typeof parsed === 'string' ? depth + 1 : depth)
     }
     const hex = normalizeHex(text)
     if (hex) return this.hex(hex, /^0x/i.test(text) || /[a-f]/i.test(text), depth)

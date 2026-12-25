@@ -180,7 +180,7 @@ class _Explainer:
             except (ValueError, RecursionError):
                 pass
             else:
-                return self.explain(parsed, depth + 1)
+                return self.explain(parsed, depth + 1 if isinstance(parsed, str) else depth)
         data = normalize_hex(text)
         if data:
             clearly_hex = text[:2] in ("0x", "0X") or re.search(r"[a-fA-F]", text) is not None
