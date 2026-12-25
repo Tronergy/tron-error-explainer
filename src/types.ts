@@ -11,7 +11,7 @@ export type NextStep =
   | 'none'
 
 export interface Explanation {
-  /** The code as TRON spells it (also BANDWITH_ERROR), HTTP_429 and similar, or UNKNOWN. */
+  /** The code as TRON spells it (also BANDWITH_ERROR), HTTP_429 and similar, WALLET_NO_FUNDS_FOR_FEE, or UNKNOWN. */
   code: string
   /** The decoded message or revert reason, if the input holds one. */
   reason?: string

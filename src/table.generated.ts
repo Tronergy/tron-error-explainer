@@ -94,10 +94,15 @@ export const table: Table = {
             "account [",
             "] does not exist"
           ]
+        },
+        {
+          "contains": [
+            "ontract validate error : account does not exist"
+          ]
         }
       ],
       "meaning": "The sender account is not active on this network. The node refused the request.",
-      "cause": "The message says 'account [T...] does not exist'. It names the sender. Receiving USDT does not activate an address. It needs TRX or an account creation first. Also check that you use the right network.",
+      "cause": "The message says 'account [T...] does not exist'. It names the sender. Older nodes give no address: 'contract validate error : account does not exist'. Receiving USDT does not activate an address. It needs TRX or an account creation first. Also check that you use the right network.",
       "mayHaveLanded": "no",
       "nextStep": "fix_request",
       "source": "https://github.com/tronprotocol/java-tron/blob/d0c6f76fc811345e82d0567b61f4528156345ab5/chainbase/src/main/java/org/tron/core/db/BandwidthProcessor.java#L133-L137"
@@ -292,6 +297,16 @@ export const table: Table = {
         {
           "contains": [
             "Account resource insufficient error."
+          ]
+        },
+        {
+          "contains": [
+            "The Bandwidth (BW) of your address is not enough to complete a tx"
+          ]
+        },
+        {
+          "contains": [
+            "Пропускной способности (ПС) вашего адреса недостаточно"
           ]
         }
       ],
@@ -653,6 +668,27 @@ export const table: Table = {
           "contains": [
             "Energy value overflow: actualEnergy["
           ]
+        },
+        {
+          "contains": [
+            "NOT ENOUGH ENERGY FOR '"
+          ]
+        },
+        {
+          "contains": [
+            "FAILED - OUT OF ENERGY"
+          ]
+        },
+        {
+          "contains": [
+            "FAILED-OUT OF ENERGY"
+          ]
+        },
+        {
+          "contains": [
+            "The account is out of Energy, or the contract",
+            "fee limit has been exceeded"
+          ]
         }
       ],
       "distinctive": true,
@@ -871,10 +907,15 @@ export const table: Table = {
           "contains": [
             "REVERT opcode executed"
           ]
+        },
+        {
+          "contains": [
+            "FAIL-TRANSACTION REVERT"
+          ]
         }
       ],
       "meaning": "The contract stopped the call. The reason is not in this input.",
-      "cause": "The text 'REVERT opcode executed' never holds the reason. tronweb throws only this text and drops the revert data. Call wallet/triggerconstantcontract on the node yourself with the same sender, contract and call data, and pass the whole reply. For a sent transaction pass the reply of wallet/gettransactioninfobyid. More energy or a higher fee limit does not help.",
+      "cause": "The texts 'REVERT opcode executed' (node) and 'FAIL-TRANSACTION REVERT' (block explorer) never hold the reason. tronweb throws only the first of them and drops the revert data. Call wallet/triggerconstantcontract on the node yourself with the same sender, contract and call data, and pass the whole reply. For a sent transaction pass the reply of wallet/gettransactioninfobyid. More energy or a higher fee limit does not help.",
       "mayHaveLanded": "possible",
       "nextStep": "fix_request",
       "source": "https://github.com/tronprotocol/java-tron/blob/d0c6f76fc811345e82d0567b61f4528156345ab5/framework/src/main/java/org/tron/core/Wallet.java#L3390-L3395"
@@ -1086,6 +1127,66 @@ export const table: Table = {
       "mayHaveLanded": "possible",
       "nextStep": "check_status_first",
       "source": "https://developers.tron.network/docs/errors"
+    },
+    {
+      "id": "wallet.WALLET_NO_FUNDS_FOR_FEE.trx",
+      "group": "wallet",
+      "code": "WALLET_NO_FUNDS_FOR_FEE",
+      "match": [
+        {
+          "contains": [
+            "Insufficient TRX to cover the transaction fee"
+          ]
+        },
+        {
+          "contains": [
+            "Недостаточно TRX для покрытия комиссии за транзакцию"
+          ]
+        },
+        {
+          "contains": [
+            "Insufficient TRX balance to cover network fees"
+          ]
+        },
+        {
+          "contains": [
+            "Недостаточно TRX для оплаты комиссии сети"
+          ]
+        },
+        {
+          "contains": [
+            "Not enough TRX for the network fee"
+          ]
+        },
+        {
+          "contains": [
+            "Недостаточно TRX для сетевой комиссии"
+          ]
+        }
+      ],
+      "meaning": "The wallet found too little TRX for the network fee. It stopped before sending.",
+      "cause": "The wallet compared its own estimate of the fee with the TRX balance of the sender. TRON burns TRX for the bandwidth and energy that the sender lacks, also when you send USDT. Send TRX to the sender address, or get enough energy and bandwidth for the transfer. A wallet can also miss energy that you already have: a user reported this for Trezor Suite 26.10.3.",
+      "mayHaveLanded": "no",
+      "nextStep": "fix_request",
+      "source": "https://developers.tron.network/docs/resource-model"
+    },
+    {
+      "id": "wallet.WALLET_NO_FUNDS_FOR_FEE.any",
+      "group": "wallet",
+      "code": "WALLET_NO_FUNDS_FOR_FEE",
+      "match": [
+        {
+          "exact": "Not enough funds to cover the blockchain fee"
+        },
+        {
+          "exact": "Недостаточно средств для оплаты комиссии блокчейна"
+        }
+      ],
+      "meaning": "The wallet found no way to pay the network fee. It stopped before sending.",
+      "cause": "The message does not say what is missing. Tonkeeper shows it for USDT on TRON when none of the ways to pay that it offers you has enough: TRX, TON, its battery or free transfers. Top up one of them. To pay with TRX, send TRX to the sender address.",
+      "mayHaveLanded": "no",
+      "nextStep": "fix_request",
+      "source": "https://developers.tron.network/docs/resource-model"
     },
     {
       "id": "other.UNKNOWN",

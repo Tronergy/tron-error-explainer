@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tron-error-explainer"
-version = "0.1.0"
+version = "0.2.0"
 description = "Explains TRON errors: decodes the reason behind 'REVERT opcode executed', hex messages and codes such as SIGERROR, TAPOS_ERROR and DUP_TRANSACTION_ERROR, and says if the transaction may still land and what to do next. Offline, no dependencies."
 readme = "README.md"
 requires-python = ">=3.9"

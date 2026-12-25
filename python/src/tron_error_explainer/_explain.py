@@ -24,7 +24,7 @@ def _group(name: str) -> list[_Row]:
 
 _VM_ROWS = _group("vm")
 _BROADCAST_ROWS = _group("broadcast")
-_TEXT_ROWS = [*_VM_ROWS, *_group("http"), *_BROADCAST_ROWS]
+_TEXT_ROWS = [*_VM_ROWS, *_group("http"), *_BROADCAST_ROWS, *_group("wallet")]
 _DISTINCTIVE = {row["code"] for row in TABLE["rows"] if row.get("distinctive")}
 
 
