@@ -172,7 +172,24 @@ If `explain_usdt_revert` fails with `CERTIFICATE_VERIFY_FAILED` on a Mac, your P
 | `REVERT` | The contract stopped the call and gave a reason. | yes, as a failure | `fix_request` |
 <!-- /table -->
 
-These are the codes of the network, spelled as the node spells them (`BANDWITH_ERROR` has no second D). The library also knows the messages behind them, all virtual machine errors, `wallet/getsignweight`, and HTTP 401, 403, 429 and 503. The full table with a source link for each row is [errors.json](https://github.com/Tronergy/tron-error-explainer/blob/main/errors.json).
+These are the codes of the network, spelled as the node spells them (`BANDWITH_ERROR` has no second D). The library also knows the messages behind them, all virtual machine errors, `wallet/getsignweight`, and HTTP 401, 403, 429 and 503.
+
+Wallets and block explorers often use their own words. The library knows these, in English and partly in Russian:
+
+| Message | Shown by | Code |
+| --- | --- | --- |
+| `Insufficient TRX to cover the transaction fee.` | Trezor Suite | `WALLET_NO_FUNDS_FOR_FEE` |
+| `Insufficient TRX balance to cover network fees.` | Gem Wallet | `WALLET_NO_FUNDS_FOR_FEE` |
+| `Not enough TRX for the network fee: ...` | KeepKey | `WALLET_NO_FUNDS_FOR_FEE` |
+| `Not enough funds to cover the blockchain fee` | Tonkeeper | `WALLET_NO_FUNDS_FOR_FEE` |
+| `The Bandwidth (BW) of your address is not enough to complete a tx. ...` | Trustee | `BANDWITH_ERROR` |
+| `The account is out of Energy, or the contract's fee limit has been exceeded.` | TronLink | `OUT_OF_ENERGY` |
+| `FAILED - OUT OF ENERGY`, `FAIL-NOT ENOUGH ENERGY FOR '...` | block explorer | `OUT_OF_ENERGY` |
+| `FAIL-TRANSACTION REVERT` | block explorer | `REVERT` |
+
+`WALLET_NO_FUNDS_FOR_FEE` is a name of this library and not a code of the network: the wallet stopped before sending. Wallets change their texts, and a text that is not in the table gives `UNKNOWN`.
+
+The full table with a source link for each row is [errors.json](https://github.com/Tronergy/tron-error-explainer/blob/main/errors.json).
 
 ## Reference
 
@@ -199,7 +216,7 @@ These are the codes of the network, spelled as the node spells them (`BANDWITH_E
 
 ## How it is tested
 
-The JavaScript and the Python version read the same table and must give the same answers to the same [test file](https://github.com/Tronergy/tron-error-explainer/blob/main/test/vectors.json). It holds real answers recorded from public nodes on 24 December 2026, each with its node, date and txID. Answers that cannot be recorded without a broadcast are built from the java-tron source and marked `constructed`. A test reads the protocol files of java-tron and fails if a code has no row in the table.
+The JavaScript and the Python version read the same table and must give the same answers to the same [test file](https://github.com/Tronergy/tron-error-explainer/blob/main/test/vectors.json). It holds real answers recorded from public nodes on 24 December 2026, each with its node, date and txID. Answers that cannot be recorded without a broadcast are built from the java-tron source and marked `constructed`. So are the messages of wallets, which come from their public source code or from public reports. A test reads the protocol files of java-tron and fails if a code has no row in the table.
 
 ## See also
 
@@ -209,7 +226,7 @@ The JavaScript and the Python version read the same table and must give the same
 
 ## Who makes this
 
-Made by [Tronergy](https://docs.tronergy.io), a service that rents TRON energy. The library is not an official TRON or Tether project. It does not need us, does not call our servers and does not track you.
+Made by [Tronergy](https://tronergy.io), a service that rents TRON energy. The library is not an official TRON or Tether project. It does not need us, does not call our servers and does not track you.
 
 Does renting energy help with your error? It helps with `OUT_OF_ENERGY` when the cause is too little energy or TRX. It does not help when `fee_limit` is too low, and never with a revert.
 

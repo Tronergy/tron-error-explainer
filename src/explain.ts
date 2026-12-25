@@ -13,7 +13,7 @@ const rowsById = new Map(table.rows.map((row) => [row.id, row]))
 const group = (name: string): Row[] => table.rows.filter((row) => row.group === name)
 const vmRows = group('vm')
 const broadcastRows = group('broadcast')
-const textRows = [...vmRows, ...group('http'), ...broadcastRows]
+const textRows = [...vmRows, ...group('http'), ...broadcastRows, ...group('wallet')]
 const distinctiveCodes = new Set(table.rows.filter((row) => row.distinctive).map((row) => row.code))
 const UNKNOWN_ROW = rowsById.get('other.UNKNOWN') as Row
 

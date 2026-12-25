@@ -2380,6 +2380,412 @@
         "mayHaveLanded": "possible",
         "nextStep": "check_status_first"
       }
+    },
+    {
+      "name": "wallet: Trezor Suite, no TRX for the fee",
+      "origin": "constructed",
+      "input": "Insufficient TRX to cover the transaction fee.",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.trx",
+        "reason": "Insufficient TRX to cover the transaction fee.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: Trezor Suite, no TRX for the fee, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно TRX для покрытия комиссии за транзакцию",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.trx",
+        "reason": "Недостаточно TRX для покрытия комиссии за транзакцию",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: Gem Wallet, no TRX for the fee",
+      "origin": "constructed",
+      "input": "Insufficient TRX balance to cover network fees.",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.trx",
+        "reason": "Insufficient TRX balance to cover network fees.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: Gem Wallet, no TRX for the fee, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно TRX для оплаты комиссии сети.",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.trx",
+        "reason": "Недостаточно TRX для оплаты комиссии сети.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: KeepKey, no TRX for the fee",
+      "origin": "constructed",
+      "input": "Not enough TRX for the network fee: you have 1 TRX and need about 14 TRX.",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.trx",
+        "reason": "Not enough TRX for the network fee: you have 1 TRX and need about 14 TRX.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: KeepKey, no TRX for the fee, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно TRX для сетевой комиссии: у вас 1 TRX, нужно около 14 TRX.",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.trx",
+        "reason": "Недостаточно TRX для сетевой комиссии: у вас 1 TRX, нужно около 14 TRX.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: Tonkeeper, no way to pay the fee",
+      "origin": "constructed",
+      "input": "Not enough funds to cover the blockchain fee",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.any",
+        "reason": "Not enough funds to cover the blockchain fee",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: Tonkeeper, no way to pay the fee, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно средств для оплаты комиссии блокчейна",
+      "expected": {
+        "row": "wallet.WALLET_NO_FUNDS_FOR_FEE.any",
+        "reason": "Недостаточно средств для оплаты комиссии блокчейна",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: Trustee, BANDWITH_ERROR in its own words",
+      "origin": "constructed",
+      "input": "The Bandwidth (BW) of your address is not enough to complete a tx. Wait a day to replenish the BW or receive 1-2 TRX to the wallet address to compensate the BW.",
+      "expected": {
+        "row": "broadcast.BANDWITH_ERROR",
+        "reason": "The Bandwidth (BW) of your address is not enough to complete a tx. Wait a day to replenish the BW or receive 1-2 TRX to the wallet address to compensate the BW.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: Trustee, BANDWITH_ERROR in its own words, Russian",
+      "origin": "constructed",
+      "input": "Пропускной способности (ПС) вашего адреса недостаточно для совершения транзакции. Подождите сутки для восполнения ПС либо переведите на адрес кошелька 1-2 TRX для компенсации ПС.",
+      "expected": {
+        "row": "broadcast.BANDWITH_ERROR",
+        "reason": "Пропускной способности (ПС) вашего адреса недостаточно для совершения транзакции. Подождите сутки для восполнения ПС либо переведите на адрес кошелька 1-2 TRX для компенсации ПС.",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "explorer: OUT_OF_ENERGY with spaces",
+      "origin": "constructed",
+      "input": "FAILED - OUT OF ENERGY",
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "reason": "FAILED - OUT OF ENERGY",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "explorer: OUT_OF_ENERGY without spaces around the dash",
+      "origin": "constructed",
+      "input": "FAILED-OUT OF ENERGY",
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "reason": "FAILED-OUT OF ENERGY",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "explorer: message of the virtual machine in capital letters",
+      "origin": "constructed",
+      "input": "FAIL-NOT ENOUGH ENERGY FOR 'SSTORE' OPERATION EXECUTING: CURINVOKEENERGYLIMIT[21148], CUROPENERGY[20000], USEDENERGY[7649]",
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "reason": "FAIL-NOT ENOUGH ENERGY FOR 'SSTORE' OPERATION EXECUTING: CURINVOKEENERGYLIMIT[21148], CUROPENERGY[20000], USEDENERGY[7649]",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "wallet: TronLink, OUT_OF_ENERGY in its own words",
+      "origin": "constructed",
+      "input": "The account is out of Energy, or the contract's fee limit has been exceeded.",
+      "expected": {
+        "row": "vm.OUT_OF_ENERGY",
+        "reason": "The account is out of Energy, or the contract's fee limit has been exceeded.",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "explorer: REVERT",
+      "origin": "constructed",
+      "input": "FAIL-TRANSACTION REVERT",
+      "expected": {
+        "row": "vm.REVERT.no_data",
+        "mayHaveLanded": "possible",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "older node: sender account without its address",
+      "origin": "constructed",
+      "input": "contract validate error : account does not exist",
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.sender_missing",
+        "reason": "contract validate error : account does not exist",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "sender account without its address, capital letter",
+      "origin": "constructed",
+      "input": "Contract validate error : account does not exist",
+      "expected": {
+        "row": "broadcast.CONTRACT_VALIDATE_ERROR.sender_missing",
+        "reason": "Contract validate error : account does not exist",
+        "mayHaveLanded": "no",
+        "nextStep": "fix_request"
+      }
+    },
+    {
+      "name": "not in the table: another coin for the fee",
+      "origin": "constructed",
+      "input": "Insufficient ETH to cover the transaction fee.",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Insufficient ETH to cover the transaction fee.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: another coin for the fee, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно ETH для покрытия комиссии за транзакцию",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Недостаточно ETH для покрытия комиссии за транзакцию",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: another coin, Gem Wallet",
+      "origin": "constructed",
+      "input": "Insufficient BNB balance to cover network fees.",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Insufficient BNB balance to cover network fees.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: another coin, Gem Wallet, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно BNB для оплаты комиссии сети.",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Недостаточно BNB для оплаты комиссии сети.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: another coin, KeepKey",
+      "origin": "constructed",
+      "input": "Not enough ETH for the network fee: you have 0 ETH and need about 0.01 ETH.",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Not enough ETH for the network fee: you have 0 ETH and need about 0.01 ETH.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: amount and fee together",
+      "origin": "constructed",
+      "input": "Not enough TRX to cover the amount and the network fee.",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Not enough TRX to cover the amount and the network fee.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: amount and fee together, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно TRX для суммы и сетевой комиссии.",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Недостаточно TRX для суммы и сетевой комиссии.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: balance without a fee",
+      "origin": "constructed",
+      "input": "Insufficient TRX balance.",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Insufficient TRX balance.",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: funds for the amount",
+      "origin": "constructed",
+      "input": "Not enough funds",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Not enough funds",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: funds for the fee inside a longer text",
+      "origin": "constructed",
+      "input": "Not enough funds to cover the blockchain fee of the first of your 3 transfers",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Not enough funds to cover the blockchain fee of the first of your 3 transfers",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: funds for the fee inside a longer text, Russian",
+      "origin": "constructed",
+      "input": "Недостаточно средств для оплаты комиссии блокчейна в прошлом переводе",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Недостаточно средств для оплаты комиссии блокчейна в прошлом переводе",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: bandwidth of a connection",
+      "origin": "constructed",
+      "input": "The bandwidth of your connection is not enough",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "The bandwidth of your connection is not enough",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: bandwidth of a connection, Russian",
+      "origin": "constructed",
+      "input": "Пропускной способности канала недостаточно",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "Пропускной способности канала недостаточно",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: energy without a failure",
+      "origin": "constructed",
+      "input": "YOU ARE NOT OUT OF ENERGY",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "YOU ARE NOT OUT OF ENERGY",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: energy in a sentence",
+      "origin": "constructed",
+      "input": "The account is out of Energy",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "The account is out of Energy",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: fee limit in a sentence",
+      "origin": "constructed",
+      "input": "The contract's fee limit has been exceeded",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "The contract's fee limit has been exceeded",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: revert in a sentence",
+      "origin": "constructed",
+      "input": "TRANSACTION REVERT",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "TRANSACTION REVERT",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: a token that does not exist",
+      "origin": "constructed",
+      "input": "contract validate error : asset does not exist",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "contract validate error : asset does not exist",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: an account without the prefix",
+      "origin": "constructed",
+      "input": "account does not exist",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "account does not exist",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
+    },
+    {
+      "name": "not in the table: not activated, no public source",
+      "origin": "constructed",
+      "input": "The account is not activated and therefore cannot be used to transfer assets",
+      "expected": {
+        "row": "other.UNKNOWN",
+        "reason": "The account is not activated and therefore cannot be used to transfer assets",
+        "mayHaveLanded": "possible",
+        "nextStep": "check_status_first"
+      }
     }
   ],
   "decode": [

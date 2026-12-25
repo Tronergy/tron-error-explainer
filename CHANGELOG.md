@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-25)
+
+- Knows the words that wallets and block explorers use for "no TRX for the fee", "out of energy", "too little bandwidth" and "revert", in English and partly in Russian. Before, these gave `UNKNOWN`.
+- New code `WALLET_NO_FUNDS_FOR_FEE` for a wallet that stops before sending because it cannot pay the fee. It is a name of this library and not a code of the network.
+- Knows the older text `contract validate error : account does not exist`, which names no address.
+
 ## 0.1.0 (2026-12-24)
 
 First release.
