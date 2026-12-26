@@ -8,6 +8,8 @@ This library takes what you got (a reply from the node, an exception, a hex mess
 - **if the transaction may still land**, so that you do not pay twice
 - what to do next: send the same bytes again, check the status first, wait, or fix something
 
+For `OUT_OF_ENERGY` on a USDT transfer, compare two numbers first. In December 2026 the transfer needs 64,285 energy if the recipient holds USDT and 130,285 if it holds none. A wallet without energy burns 6.4285 or 13.0285 TRX for that, plus up to 0.345 TRX for bandwidth. The `fee_limit` must cover the whole amount, also when the energy is rented. Your own transfer can be checked on a public node with `npx tron-usdt-fee RECIPIENT`.
+
 It works offline with any client (TronWeb, tronpy, plain HTTP). No dependencies, no API key. For JavaScript, TypeScript and Python, and as a command.
 
 ```sh
@@ -235,6 +237,6 @@ The JavaScript and the Python version read the same table and must give the same
 
 Made by [Tronergy](https://tronergy.io), a service that rents TRON energy. The library is not an official TRON or Tether project. It does not need us, does not call our servers and does not track you.
 
-Does renting energy help with your error? It helps with `OUT_OF_ENERGY` when the cause is too little energy or TRX. It does not help when `fee_limit` is too low, and never with a revert.
+Does renting energy help with your error? Sellers offer it in sizes of 65,000 and 131,000, one for each kind of USDT transfer. It helps with `OUT_OF_ENERGY` when the cause is too little energy or TRX. It does not help when `fee_limit` is too low, and never with a revert. [What to check after a failed USDT transfer](https://tronergy.io/usdt-trc20-transfer-failed).
 
 MIT licence.
