@@ -1,6 +1,6 @@
 # tron-error-explainer: what does this TRON error mean, and what do I do now?
 
-English | [简体中文](https://github.com/Tronergy/tron-error-explainer/blob/main/README.zh-CN.md)
+English | [简体中文](https://github.com/Tronergy/tron-error-explainer/blob/main/README.zh-CN.md) | [Русский](https://github.com/Tronergy/tron-error-explainer/blob/main/README.ru.md)
 
 `REVERT opcode executed`. `SIGERROR`. `DUP_TRANSACTION_ERROR`. `436f6e74726163742076616c6964617465206572726f72`. A TRON call or broadcast fails, and the node says no more than that.
 

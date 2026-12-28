@@ -1,6 +1,6 @@
 # tron-error-explainer：这个 TRON 报错是什么意思，接下来怎么办？
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 | [Русский](README.ru.md)
 
 `REVERT opcode executed`、`SIGERROR`、`DUP_TRANSACTION_ERROR`、`436f6e74726163742076616c6964617465206572726f72`。合约调用或广播失败时，TRON 节点往往只给出这些。
 
