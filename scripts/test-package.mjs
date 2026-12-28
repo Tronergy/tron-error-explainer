@@ -19,7 +19,7 @@ try {
   mkdirSync(app)
   const [packed] = JSON.parse(run('npm', ['pack', '--json', '--pack-destination', temp], root))
   const files = packed.files.map((file) => file.path)
-  assert.ok(files.every((path) => path.startsWith('dist/') || ['README.md', 'LICENSE', 'CHANGELOG.md', 'package.json'].includes(path)), files.join('\n'))
+  assert.ok(files.every((path) => path.startsWith('dist/') || ['README.md', 'README.zh-CN.md', 'LICENSE', 'CHANGELOG.md', 'package.json'].includes(path)), files.join('\n'))
   writeFileSync(join(app, 'package.json'), '{ "private": true }')
   run('npm', ['install', '--no-audit', '--no-fund', join(temp, packed.filename)], app)
   assert.deepEqual(readdirSync(join(app, 'node_modules')).filter((name) => !name.startsWith('.')), ['tron-error-explainer'])
